@@ -39,8 +39,9 @@ class _ListAdapter(OutputAdapter):
 class Live:
     MAX_EVENTS = 100_000  # roughly 15 minutes of events at the default speed; viewers only need the latest state
 
-    def __init__(self, sc: Scenario, graph: RoadGraph, site_path: Path | None = None):
+    def __init__(self, sc: Scenario, graph: RoadGraph, site_path: Path | None = None, bridge=None):
         self.sc = sc
+        self.bridge = bridge
         self.site_path = site_path or sc.site_path()
         self.lock = threading.Lock()
         self.epoch = 0  # bumped on every restart so viewers know to drop their state
@@ -52,7 +53,7 @@ class Live:
         self.events: list[dict] = []
         self.base = 0  # absolute index of events[0]; old events are dropped so long runs stay bounded
         self.clock = SimClock(self.sc.tick_s, self.sc.speed, self.sc.start_time)
-        self.sim = Simulation(self.sc, graph, _ListAdapter(self.events), self.clock)
+        self.sim = Simulation(self.sc, graph, _ListAdapter(self.events), self.clock, bridge=self.bridge)
         self.manual = 0
         if self.paused:
             self.sim.step()  # show the initial positions while paused
@@ -193,8 +194,11 @@ class _Handler(SimpleHTTPRequestHandler):
 
 
 def serve(sc: Scenario, graph: RoadGraph, port: int = 8765, root: Path | None = None,
-          hours: float | None = None) -> None:
-    live = Live(sc, graph)
+          hours: float | None = None, bridge=None) -> None:
+    live = Live(sc, graph, bridge=bridge)
+    if bridge:
+        bridge.start()
+        print(f"Modbus TCP on {bridge.host}:{bridge.port}" + (" (NOT loopback)" if bridge.exposed else ""))
     handler = partial(type("H", (_Handler,), {"live": live}), directory=str(root or Path.cwd()))
     threading.Thread(target=live.run, daemon=True).start()
     httpd = ThreadingHTTPServer(("127.0.0.1", port), handler)
@@ -205,3 +209,6 @@ def serve(sc: Scenario, graph: RoadGraph, port: int = 8765, root: Path | None = 
         httpd.serve_forever()
     except KeyboardInterrupt:
         pass
+    finally:
+        if bridge:
+            bridge.close()

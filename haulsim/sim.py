@@ -21,8 +21,10 @@ from .trucks import Truck
 
 
 class Simulation:
-    def __init__(self, sc: Scenario, graph: RoadGraph, adapter: OutputAdapter, clock: SimClock):
+    def __init__(self, sc: Scenario, graph: RoadGraph, adapter: OutputAdapter, clock: SimClock,
+                 bridge=None):
         self.p, self.graph, self.adapter, self.clock = sc, graph, adapter, clock
+        self.bridge = bridge  # optional Modbus field-bus bridge (haulsim/output/modbus.py); None leaves the run untouched
         self.now = 0.0
         nodes = graph.nodes.values()
 
@@ -47,6 +49,8 @@ class Simulation:
         self.dispatcher = Dispatcher(self)
         targets = {**{d.device_id: d for d in self.devices}, **{t.id: t for t in self.trucks}}
         self.faults = FaultScheduler(sc.faults, targets, self.emit)
+        if bridge:
+            bridge.attach(self)
 
     # -- services used by trucks / dispatcher --
     def emit(self, type_: str, source: str, data: dict) -> None:
@@ -137,6 +141,8 @@ class Simulation:
     def step(self) -> None:
         now = self.now = self.clock.now
         dt = self.p.tick_s
+        if self.bridge:
+            self.bridge.apply_writes(self)  # queued Modbus writes take effect at the start of a tick
         self.faults.tick(now)
         for g in self.gates.values():
             g.vehicle_present = any(self.occupancy[e.id] for e in self.graph.edges.values()
@@ -152,6 +158,8 @@ class Simulation:
         for tw in self.towers.values():
             tw.connected_trucks = sum(t.serving_tower == tw.device_id for t in self.trucks)
         self._periodic(now)
+        if self.bridge:
+            self.bridge.publish(self)  # registers show the state at the end of this tick
 
     def _periodic(self, now: float) -> None:
         if self.clock.ticks % max(1, round(self.p.telemetry_interval_s / self.p.tick_s)) == 0:
@@ -182,7 +190,7 @@ def _dist_m(a: tuple[float, float], b: tuple[float, float]) -> float:
 
 def run_scenario(path: str | Path, out: str | Path | None = None, stdout: bool = True,
                  speed: float | None = None, seed: int | None = None,
-                 duration_s: float | None = None, site: str | Path | None = None) -> Scenario:
+                 duration_s: float | None = None, site: str | Path | None = None, bridge=None) -> Scenario:
     sc = load_scenario(path)
     update = {k: v for k, v in (("speed", speed), ("seed", seed), ("duration_s", duration_s),
                             ("site", str(site) if site else None))
@@ -192,7 +200,7 @@ def run_scenario(path: str | Path, out: str | Path | None = None, stdout: bool =
     graph = load_graph(sc.site_path())
     adapter = JsonlAdapter(out_path, stdout=stdout)
     try:
-        Simulation(sc, graph, adapter, SimClock(sc.tick_s, sc.speed, sc.start_time)).run()
+        Simulation(sc, graph, adapter, SimClock(sc.tick_s, sc.speed, sc.start_time), bridge=bridge).run()
     finally:
         adapter.close()
     return sc

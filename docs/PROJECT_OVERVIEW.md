@@ -259,7 +259,7 @@ The project is being extended phase by phase into an OT security practice enviro
 | 0 | Baseline: git, tests, golden-output and determinism guards, folders | Done (tag `v0.1-baseline`) |
 | 1 | Detections on the event log, scored against ground truth | Done |
 | 2 | Reference architecture, threat model, risk register | Done |
-| 3 | Modbus TCP and captures for Wireshark | Not started |
+| 3 | Modbus TCP and captures for Wireshark | 3a done (server, HMI client); 3b pending (captures, VM guide, network rules) |
 | 4 | Attack scenarios, incident reports | Not started |
 | 5 | Packaging for publication | Not started |
 
@@ -288,3 +288,16 @@ Tests: 25 passing. Remember: until Phase 3, the simulation still produces no Mod
   not on it.
 - Gaps the threat model makes visible: integrity attacks (forged status, forged permit, forged reporting) have no
   detection yet, which is what Phase 4 is for.
+
+### Phase 3a: Modbus TCP server (done)
+
+- `python -m haulsim live <scenario> --modbus` serves the gates, towers and crusher over Modbus TCP on
+  `127.0.0.1:5020` by default (`haulsim/output/modbus.py`, stdlib only). Layout and unit IDs: `docs/register_maps.md`.
+- Writes are queued by the network thread and applied at the start of the next tick; each attempt is a `modbus_write`
+  event and a journal line, and `--modbus-replay` reproduces a run byte for byte. With no client, output is identical to
+  a run without `--modbus` (golden test).
+- `lab/hmi_client.py` produces the normal poll-and-command traffic from `127.0.0.2`.
+- Verified here with pymodbus 3.16.2 as an independent client and end to end over `127.0.0.2`. **Not verified:** how
+  Wireshark decodes it (no capture tools on this machine); that needs the VM.
+- Tests: 50 passing. Still to do (3b): capture scripts, VM guide, network detections, Wireshark walkthrough. MQTT truck
+  link deferred.

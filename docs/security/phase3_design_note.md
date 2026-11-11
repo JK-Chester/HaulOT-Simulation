@@ -1,4 +1,4 @@
-# Phase 3 design note: Modbus TCP layer (draft for approval)
+# Phase 3 design note: Modbus TCP layer (approved; 3a built, 3b pending)
 
 Nothing in Phase 3 is built yet. This note is based on reading `docs/register_maps.md`, `haulsim/output/base.py`, each
 device's `snapshot()` and `handle_command()`, `Simulation.step()` and the `Live` run loop, and on the pymodbus
