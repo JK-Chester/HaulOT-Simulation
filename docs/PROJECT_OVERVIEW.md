@@ -259,7 +259,7 @@ The project is being extended phase by phase into an OT security practice enviro
 | 0 | Baseline: git, tests, golden-output and determinism guards, folders | Done (tag `v0.1-baseline`) |
 | 1 | Detections on the event log, scored against ground truth | Done |
 | 2 | Reference architecture, threat model, risk register | Done |
-| 3 | Modbus TCP and captures for Wireshark | 3a done (server, HMI client); 3b pending (captures, VM guide, network rules) |
+| 3 | Modbus TCP and captures for Wireshark | Done in the repo; real-capture checks still need your VM (see 3b) |
 | 4 | Attack scenarios, incident reports | Not started |
 | 5 | Packaging for publication | Not started |
 
@@ -301,3 +301,14 @@ Tests: 25 passing. Remember: until Phase 3, the simulation still produces no Mod
   Wireshark decodes it (no capture tools on this machine); that needs the VM.
 - Tests: 50 passing. Still to do (3b): capture scripts, VM guide, network detections, Wireshark walkthrough. MQTT truck
   link deferred.
+
+### Phase 3b: captures, network detections, walkthrough (done in the repo, untested against real captures)
+
+- `lab/capture.sh` and `lab/capture.ps1` capture the lab port; `lab/README.md` has the two-VM host-only guide.
+- `detections/network/`: a standard-library pcap and pcapng reader and an allowlist checker (N01 to N03), **tested** on
+  synthetic captures built from real client request bytes. Suricata rules and a Zeek script are written but **untested**
+  (marked `TODO: verify`). The Wireshark walkthrough lists display filters checked against the field reference but
+  not run in Wireshark.
+- Tests: 62 passing. MQTT truck link still deferred.
+- **Still needs your VM:** a real capture decoded in Wireshark, the baseline allowlist run on it, and the Suricata/Zeek
+  rules tried against it.

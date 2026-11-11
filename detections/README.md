@@ -24,3 +24,7 @@ Each rule's docstring states what it detects, the logic, known false positives a
 - **Train/test split.** Thresholds in `baseline_profile.json` are learned from baseline seeds 1001 to 1003; scoring
   uses seeds 42 and 43.
 - **Results:** `docs/security/detection_results.md` (generated, do not edit by hand).
+
+## Network detections
+
+`detections/network/` holds detections on Modbus/TCP captures (allowlist checker, Suricata rules, Zeek script); see its README.

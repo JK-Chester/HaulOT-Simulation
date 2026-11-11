@@ -1,0 +1,20 @@
+# Fragments for suricata.yaml. UNTESTED, see haulsim_modbus.rules.
+
+vars:
+  address-groups:
+    HMI_HOSTS: "[127.0.0.2]"        # the lab HMI client's source address (lab/hmi_client.py)
+
+app-layer:
+  protocols:
+    modbus:
+      # Documented: Suricata advises unlimited stream depth for Modbus (persistent TCP connections).
+      stream-depth: 0
+      # TODO: verify. The lab serves Modbus on 5020, not 502. The detection-ports key below is the pattern other
+      # parsers use in suricata.yaml (for example tls: dp: 443); it was not confirmed for modbus in the docs I could
+      # read. If it is not accepted, run the lab server on 502 inside the VM (needs elevated rights).
+      enabled: yes
+      detection-ports:
+        dp: 502, 5020
+
+rule-files:
+  - haulsim_modbus.rules

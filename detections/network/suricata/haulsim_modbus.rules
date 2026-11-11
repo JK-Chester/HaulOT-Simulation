@@ -1,0 +1,32 @@
+# HaulSim OT lab: Suricata rules for Modbus/TCP. Everything is simulated; use only on the lab network.
+#
+# STATUS: UNTESTED. Suricata is not installed on the development machine, so no rule here has been run against a
+# capture. Keyword syntax was checked against docs.suricata.io/en/latest/rules/modbus-keyword.html, but every rule is
+# TODO: verify on a real Suricata before it is relied on. Known open points:
+#   - the `alert modbus` rule header (protocol name in the header) was not shown on the keyword page: TODO: verify.
+#   - Modbus detection on a port other than 502 (the lab uses 5020): see suricata_snippet.yaml, TODO: verify.
+#   - Suricata counts Modbus addresses from 1 ("address of read and write are starting at 1"); the lab's register map
+#     counts from 0, so lab address 0 is address 1 here. No rule below matches on an address, so this only matters
+#     if you add one.
+#
+# Variables (suricata.yaml, vars: address-groups):  HMI_HOSTS: "[127.0.0.2]"
+# Python equivalent of rules 1 and 2 (tested): python -m detections.network check <capture> --allowlist <file>
+
+# 1. A write (coils or holding registers) from anything that is not the HMI.
+alert modbus !$HMI_HOSTS any -> any any (msg:"HAULSIM Modbus write from a host that is not the HMI"; flow:established,to_server; modbus: access write; classtype:attempted-admin; sid:9100001; rev:1;)
+
+# 2. Function codes the HMI never uses: read exception status (7), diagnostics (8), comm event counter (11) and log (12),
+#    report server id (17), encapsulated interface / device identification (43).
+alert modbus any any -> any any (msg:"HAULSIM Modbus function 7 (read exception status)"; flow:established,to_server; modbus: function 7; classtype:attempted-recon; sid:9100002; rev:1;)
+alert modbus any any -> any any (msg:"HAULSIM Modbus function 8 (diagnostics)"; flow:established,to_server; modbus: function 8; classtype:attempted-recon; sid:9100003; rev:1;)
+alert modbus any any -> any any (msg:"HAULSIM Modbus function 11 (comm event counter)"; flow:established,to_server; modbus: function 11; classtype:attempted-recon; sid:9100004; rev:1;)
+alert modbus any any -> any any (msg:"HAULSIM Modbus function 12 (comm event log)"; flow:established,to_server; modbus: function 12; classtype:attempted-recon; sid:9100005; rev:1;)
+alert modbus any any -> any any (msg:"HAULSIM Modbus function 17 (report server id)"; flow:established,to_server; modbus: function 17; classtype:attempted-recon; sid:9100006; rev:1;)
+alert modbus any any -> any any (msg:"HAULSIM Modbus function 43 (device identification)"; flow:established,to_server; modbus: function 43; classtype:attempted-recon; sid:9100007; rev:1;)
+
+# 3. Every holding register in the lab register map is read-only, so any write to one is wrong, even from the HMI.
+alert modbus any any -> any any (msg:"HAULSIM Modbus write to a holding register (all read-only)"; flow:established,to_server; modbus: access write holding; classtype:attempted-admin; sid:9100008; rev:1;)
+
+# 4. Towers (units 201 to 212) have nothing writable. The unit range form is taken from the page's value-matching
+#    syntax (a<>b is exclusive): TODO: verify it is accepted for `unit`.
+alert modbus any any -> any any (msg:"HAULSIM Modbus write to a comms tower unit (read-only device)"; flow:established,to_server; modbus: unit 200<>213, access write; classtype:attempted-admin; sid:9100009; rev:1;)

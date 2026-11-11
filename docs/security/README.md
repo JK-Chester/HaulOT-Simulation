@@ -10,5 +10,7 @@ Security artefacts for the HaulSim OT lab.
 | `realism_notes.md` | What is and is not realistic about the lab | 2 |
 | `risk_register.md` | Rated risks with control and owner role | 2 |
 | `detection_results.md` | Generated scoring of the detection rules (do not edit by hand) | 1 |
+| `phase3_design_note.md` | Design of the Modbus layer: hand-off, register mapping, decisions | 3 |
+| `wireshark_walkthrough.md` | Reading the lab's Modbus traffic in Wireshark; display filters (not yet run in Wireshark) | 3 |
 
-Incident reports (`incidents/`) and the wireshark walkthrough follow in Phases 3 and 4.
+Incident reports (`incidents/`) follow in Phase 4.
