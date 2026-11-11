@@ -23,7 +23,7 @@ from pathlib import Path
 from .clock import SimClock
 from .config import Scenario
 from .graph import GraphError, RoadGraph, parse_geojson, refit_lengths
-from .models import Event, Fault, FaultType
+from .models import ATTACK_TYPES, Event, Fault, FaultType
 from .output.base import OutputAdapter
 from .sim import Simulation
 
@@ -124,6 +124,8 @@ class Live:
     def _info(self) -> dict:
         out: dict[str, list[str]] = {}
         for t in FaultType:
+            if t.value in ATTACK_TYPES:
+                continue  # attacks are scenario content, not something the viewer's trigger panel injects
             for target in self.sim.faults.targets:
                 probe = Fault(id="probe", at=0, type=t, target=target, value_ms=1, value_pct=1)
                 try:

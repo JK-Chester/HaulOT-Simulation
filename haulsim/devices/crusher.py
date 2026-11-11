@@ -8,7 +8,7 @@ from .base import BaseDevice
 
 
 class CrusherBin(BaseDevice):
-    SUPPORTED_FAULTS = frozenset({"crusher_full"})
+    SUPPORTED_FAULTS = frozenset({"crusher_full", "false_dump_permit"})
 
     def __init__(self, device_id: str, capacity_t: float = 600.0, processing_tph: float = 1800.0,
                  high_level_pct: float = 85.0):
@@ -24,6 +24,8 @@ class CrusherBin(BaseDevice):
         return 100.0 if self.has_fault("crusher_full") else 100.0 * self.level_t / self.capacity_t
 
     def can_accept(self, tonnes: float) -> bool:
+        if self.has_fault("false_dump_permit"):  # attack: the permit says yes whatever the level (add() still caps it)
+            return True
         return not self.has_fault("crusher_full") and self.level_t + tonnes <= self.capacity_t
 
     def add(self, tonnes: float) -> None:
@@ -32,6 +34,9 @@ class CrusherBin(BaseDevice):
     def handle_command(self, name: str, value: Any = None) -> bool:
         if name in ("start", "stop"):
             self.running = name == "start"
+            return True
+        if name == "set_high_level" and value is not None and 5.0 <= float(value) <= 100.0:
+            self.high_level_pct = float(value)  # the high-level alarm threshold (Modbus holding register 0)
             return True
         return False
 

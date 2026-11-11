@@ -71,6 +71,19 @@ class FaultType(str, Enum):
     gate_stuck_open = "gate_stuck_open"
     heartbeat_drop = "heartbeat_drop"
     crusher_full = "crusher_full"
+    # attacks (ground truth is attack_injected / attack_cleared, not fault_*)
+    false_dump_permit = "false_dump_permit"  # simulator-side: crusher reports and accepts dumps while full
+    telemetry_spoof = "telemetry_spoof"  # simulator-side: a truck's telemetry is frozen at what it reported at the start
+    gate_hold_open = "gate_hold_open"  # label only: the effect comes from Modbus writes in the replay journal
+    crusher_stop = "crusher_stop"  # label only
+    setpoint_tamper = "setpoint_tamper"  # label only
+    command_replay = "command_replay"  # label only
+    polling_flood = "polling_flood"  # label only: reads never reach the simulation
+
+
+LABEL_ONLY_ATTACKS = frozenset({"gate_hold_open", "crusher_stop", "setpoint_tamper", "command_replay",
+                                "polling_flood"})
+ATTACK_TYPES = LABEL_ONLY_ATTACKS | {"false_dump_permit", "telemetry_spoof"}
 
 
 class Fault(BaseModel):
@@ -89,6 +102,8 @@ class Fault(BaseModel):
             raise ValueError("latency_spike needs value_ms")
         if self.type is FaultType.packet_loss and self.value_pct is None:
             raise ValueError("packet_loss needs value_pct")
+        if self.type is FaultType.setpoint_tamper and self.value_pct is None:
+            raise ValueError("setpoint_tamper needs value_pct")
         return self
 
 

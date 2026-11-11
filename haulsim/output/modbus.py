@@ -46,6 +46,7 @@ MAPS: dict[str, dict[str, Any]] = {
                 "ir": [("status", {"idle": 0, "running": 1, "full": 2}.__getitem__), ("level_pct", _X10)]},
 }
 COMMANDS = {("GATE", "cmd_open"): ("close", "open"), ("CRUSHER", "running"): ("stop", "start")}  # (value 0, value 1)
+HR_WRITABLE = {"CRUSHER": 1}  # holding register 0 of a crusher is the high-level setpoint (percent x10); all else is read-only
 
 
 def unit_of(device_id: str) -> tuple[int, str] | None:
@@ -97,8 +98,12 @@ class FieldbusBridge:
         bank = {}
         for unit, (dev, kind) in self.units.items():
             snap, m = dev.snapshot(), MAPS[kind]
+            ir = [max(0, min(65535, enc(snap[k]))) for k, enc in m["ir"]]
+            # holding registers mirror the input registers; a crusher puts its writable setpoint first (read from the
+            # device, not its snapshot, so the baseline event log is unchanged)
+            hr = [max(0, min(65535, round(dev.high_level_pct * 10))), *ir] if kind == "CRUSHER" else ir
             bank[unit] = {"coils": [bool(snap[k]) for k in m["coils"]], "di": [bool(snap[k]) for k in m["di"]],
-                          "ir": [max(0, min(65535, enc(snap[k]))) for k, enc in m["ir"]]}
+                          "ir": ir, "hr": hr}
         with self.lock:
             self.bank = bank
 
@@ -117,6 +122,9 @@ class FieldbusBridge:
             dev, kind = dev_kind
             if it["illegal"]:
                 result = "illegal_address"
+            elif it["function"] in (6, 16):
+                ok = dev.handle_command("set_high_level", it["value"] / 10.0)
+                result = "applied" if ok else "refused_by_device"
             else:
                 cmd = COMMANDS[(kind, MAPS[kind]["coils"][it["address"]])][1 if it["value"] else 0]
                 result = "applied" if dev.handle_command(cmd) else "refused_by_device"
@@ -153,7 +161,7 @@ class FieldbusBridge:
                 addr, qty = struct.unpack(">HH", pdu[1:5])
                 if len(pdu) != 5 or not 1 <= qty <= (2000 if fc in (1, 2) else 125):
                     return exc(0x03)
-                table = bank["coils"] if fc == 1 else bank["di"] if fc == 2 else bank["ir"]  # 3 mirrors 4
+                table = bank["coils"] if fc == 1 else bank["di"] if fc == 2 else bank["hr"] if fc == 3 else bank["ir"]
                 if addr + qty > len(table):
                     return exc(0x02)
                 vals = table[addr:addr + qty]
@@ -182,12 +190,24 @@ class FieldbusBridge:
                 if not self._submit(items):
                     return exc(0x06)
                 return exc(0x02) if illegal else bytes([fc]) + struct.pack(">HH", addr, qty)
-            if fc in (6, 16):  # every register is read-only in this register map
-                addr = struct.unpack(">H", pdu[1:3])[0]
-                val = struct.unpack(">H", pdu[3:5])[0] if fc == 6 else struct.unpack(">H", pdu[6:8])[0] if len(pdu) >= 8 else 0
-                if not self._submit([item(fc, addr, val, True)]):
+            if fc in (6, 16):  # only a crusher's holding register 0 (the high-level setpoint) is writable
+                if fc == 6:
+                    addr, val = struct.unpack(">HH", pdu[1:5])
+                    if len(pdu) != 5:
+                        return exc(0x03)
+                    vals = [val]
+                else:
+                    addr, qty, bc = struct.unpack(">HHB", pdu[1:6])
+                    if len(pdu) != 6 + bc or not 1 <= qty <= 123 or bc != 2 * qty:
+                        return exc(0x03)
+                    vals = list(struct.unpack(f">{qty}H", pdu[6:6 + bc]))
+                illegal = addr + len(vals) > HR_WRITABLE.get(kind, 0)
+                items = [item(fc, addr, vals[0], True)] if illegal else                     [item(fc, addr + i, v, False) for i, v in enumerate(vals)]
+                if not self._submit(items):
                     return exc(0x06)
-                return exc(0x02)
+                if illegal:
+                    return exc(0x02)
+                return pdu if fc == 6 else bytes([fc]) + struct.pack(">HH", addr, len(vals))
         except struct.error:
             return exc(0x03)
         return exc(0x01)  # illegal function

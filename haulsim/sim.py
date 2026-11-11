@@ -48,7 +48,7 @@ class Simulation:
         self.gate_requests: set[str] = set()
         self.dispatcher = Dispatcher(self)
         targets = {**{d.device_id: d for d in self.devices}, **{t.id: t for t in self.trucks}}
-        self.faults = FaultScheduler(sc.faults, targets, self.emit)
+        self.faults = FaultScheduler([*sc.faults, *sc.attacks], targets, self.emit)
         if bridge:
             bridge.attach(self)
 
@@ -165,12 +165,17 @@ class Simulation:
         if self.clock.ticks % max(1, round(self.p.telemetry_interval_s / self.p.tick_s)) == 0:
             for t in self.trucks:
                 lat, lon = t.position(self)
-                self.emit("truck_telemetry", t.id, {
+                data = {
                     "truck_id": t.id, "lat": round(lat, 6), "lon": round(lon, 6),
                     "speed_kmh": round(t.speed_kmh, 1), "heading_deg": round(t.heading, 1),
                     "payload_t": t.payload_t, "state": t.state.value,
                     "edge_id": t.edge.id if t.edge else None, "heartbeat_seq": t.hb_seq,
-                    "serving_tower": t.serving_tower})
+                    "serving_tower": t.serving_tower}
+                if any(f.type.value == "telemetry_spoof" for f in t.faults.values()):
+                    if t.spoof is None:
+                        t.spoof = data  # the attack replays what the truck reported when it began
+                    data = {**t.spoof, "heartbeat_seq": t.hb_seq}
+                self.emit("truck_telemetry", t.id, data)
         if self.clock.ticks % max(1, round(self.p.snapshot_interval_s / self.p.tick_s)) == 0:
             for d in self.devices:
                 self.emit("device_snapshot", d.device_id, d.snapshot())

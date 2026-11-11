@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import Any
 
-from .models import Fault
+from .models import ATTACK_TYPES, LABEL_ONLY_ATTACKS, Fault
 
 
 class FaultScheduler:
@@ -24,12 +24,16 @@ class FaultScheduler:
         """Schedule a fault at runtime (manual trigger). Raises ValueError if target or type is invalid."""
         if f.target not in self.targets:
             raise ValueError(f"unknown target {f.target}")
-        self.targets[f.target].apply_fault(f)  # raises if the target cannot take this fault type
-        self.targets[f.target].clear_fault(f)
+        if f.type.value not in LABEL_ONLY_ATTACKS:
+            self.targets[f.target].apply_fault(f)  # raises if the target cannot take this fault type
+            self.targets[f.target].clear_fault(f)
         self.pending = sorted([*self.pending, f], key=lambda x: (x.at, x.id))
 
     def _data(self, f: Fault) -> dict:
-        d = {"fault_id": f.id, "fault_type": f.type.value, "target": f.target}
+        if f.type.value in ATTACK_TYPES:
+            d = {"attack_id": f.id, "attack_type": f.type.value, "target": f.target}
+        else:
+            d = {"fault_id": f.id, "fault_type": f.type.value, "target": f.target}
         d.update({k: v for k, v in (("value_ms", f.value_ms), ("value_pct", f.value_pct)) if v is not None})
         return d
 
@@ -38,11 +42,13 @@ class FaultScheduler:
             self.clear(f)
         while self.pending and self.pending[0].at <= now:
             f = self.pending.pop(0)
-            self.targets[f.target].apply_fault(f)
+            if f.type.value not in LABEL_ONLY_ATTACKS:
+                self.targets[f.target].apply_fault(f)
             self.active.append(f)
-            self.emit("fault_injected", f.target, self._data(f))
+            self.emit("attack_injected" if f.type.value in ATTACK_TYPES else "fault_injected", f.target, self._data(f))
 
     def clear(self, f: Fault) -> None:
-        self.targets[f.target].clear_fault(f)
+        if f.type.value not in LABEL_ONLY_ATTACKS:
+            self.targets[f.target].clear_fault(f)
         self.active.remove(f)
-        self.emit("fault_cleared", f.target, self._data(f))
+        self.emit("attack_cleared" if f.type.value in ATTACK_TYPES else "fault_cleared", f.target, self._data(f))

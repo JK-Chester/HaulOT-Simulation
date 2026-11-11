@@ -43,6 +43,7 @@ class Scenario(BaseModel):
     # scenario content
     exclusion_zones: list[Zone] = []
     faults: list[Fault] = []
+    attacks: list[Fault] = []  # same shape as faults; labelled attack_injected / attack_cleared
 
     _path: Path | None = None
 
@@ -57,4 +58,6 @@ def load_scenario(path: str | Path) -> Scenario:
     sc._path = path
     for i, f in enumerate(sc.faults, 1):
         f.id = f"F{i:02d}"
+    for i, a in enumerate(sc.attacks, 1):
+        a.id = f"A{i:02d}"
     return sc

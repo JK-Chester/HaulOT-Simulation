@@ -48,18 +48,21 @@ class Truck:
         self.last_ack = 0.0
         self.serving_tower: str | None = None
         self.faults: dict[str, Fault] = {}
+        self.spoof: dict | None = None  # telemetry frozen by a telemetry_spoof attack
         self.prior: S | None = None
         self.stop_reason: str | None = None
         self.loops = 0
 
     # -- faults (heartbeat_drop is the only truck-level fault) --
     def apply_fault(self, fault: Fault) -> None:
-        if fault.type.value != "heartbeat_drop":
+        if fault.type.value not in ("heartbeat_drop", "telemetry_spoof"):
             raise ValueError(f"{self.id} does not support fault {fault.type.value}")
         self.faults[fault.id] = fault
 
     def clear_fault(self, fault: Fault) -> None:
         self.faults.pop(fault.id, None)
+        if not any(f.type.value == "telemetry_spoof" for f in self.faults.values()):
+            self.spoof = None
 
     # -- helpers --
     def position(self, sim: Simulation) -> tuple[float, float]:
