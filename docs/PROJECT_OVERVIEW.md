@@ -261,7 +261,7 @@ The project is being extended phase by phase into an OT security practice enviro
 | 2 | Reference architecture, threat model, risk register | Done |
 | 3 | Modbus TCP and captures for Wireshark | Done in the repo; real-capture checks still need your VM (see 3b) |
 | 4 | Attack scenarios, incident reports | Done (dataset mode; no live wire-mode client built) |
-| 5 | Packaging for publication | Not started |
+| 5 | Packaging for publication | Done (tag v1.0) |
 
 Phase 0 added `tests/test_golden.py` (a sha256 of the baseline run, and identical bytes across pacing speeds),
 the `detections/`, `attacks/`, `lab/` and `docs/security/` folders, and `CLAUDE.md` with the standing rules.
@@ -335,3 +335,21 @@ Tests: 25 passing. Remember: until Phase 3, the simulation still produces no Mod
   `crusher_stop`. `detection_results.md` now has a generated "Fault vs attack: look-alike pairs" section.
 - Five incident reports in `docs/security/incidents/`.
 - Tests: 97 passing (was 62 at the end of Phase 3b).
+
+### Phase 5: packaging for publication (done)
+
+- README.md rewritten: purpose, an honest "what this is and is not" section, the architecture diagram, a five-minute
+  quick start, and links to the security artefacts.
+- `docs/security/INDEX.md` lists every security artefact with one line each.
+- `Makefile` wraps `test`, `lint`, `datasets`, `detect`, `lab`, `capture`, `clean`.
+- `LICENSE` (MIT) and `SECURITY.md` added.
+- `.github/workflows/ci.yml` runs `ruff check .` and `pytest -q` on push/PR, Python 3.11 and 3.12.
+- Publication scan: no personal paths, emails, or real org names found in tracked files; no `.pcap`/`.pcapng` files
+  tracked; `out/` is gitignored. One pre-existing binary, `config/fictional_site.png` (5.6 MB, a procedurally
+  generated demo image, already documented and reproducible via `tools/make_fictional_site.py`) — not removed, but
+  worth knowing about if repo size matters. Git commit authorship in history is the user's own identity, left as is.
+- Verified, not just written: a real fresh `git clone` of this commit, followed by the README's quick start exactly
+  (`pip install -e ".[dev]"`, `pytest`, `python tools/make_datasets.py --evaluate`, `ruff check .`), passes with no
+  extra steps. GitHub Actions itself was not run (no push to a real remote from this session), but the same commands
+  the workflow runs were verified locally on the fresh clone.
+- Tagged `v1.0`.
