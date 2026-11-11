@@ -25,7 +25,7 @@ def rules_fired(ds, name):
 
 
 def test_baselines_raise_no_alerts(ds):
-    for name in ("baseline", "baseline_b"):
+    for name in ("baseline", "baseline_b", "baseline_modbus"):
         assert run_file(ds / f"{name}.telemetry.jsonl") == []
 
 
@@ -40,9 +40,28 @@ def test_each_fault_is_detected(ds, name, expected):
     assert expected <= rules_fired(ds, name)
 
 
+@pytest.mark.parametrize("name,expected", [
+    ("gate_hold_open", {"R08"}),
+    ("crusher_stop", {"R08"}),
+    ("setpoint_tamper", {"R08"}),
+    ("command_replay", {"R08"}),
+    ("telemetry_spoof", {"R09"}),
+])
+def test_each_attack_is_detected(ds, name, expected):
+    assert expected <= rules_fired(ds, name)
+
+
+def test_false_dump_permit_is_a_known_undetected_gap(ds):
+    # documented in detection_results.md, not an oversight: the permit is read-only and nothing cross-checks it
+    assert rules_fired(ds, "false_dump_permit") == set()
+
+
+FAULT_AND_ATTACK_DATASETS = ("tower_failure", "packet_loss", "gate_stuck_open", "heartbeat_drop", "crusher_full",
+                            "gate_hold_open", "crusher_stop", "setpoint_tamper", "command_replay", "telemetry_spoof")
+
+
 def test_every_rule_is_exercised(ds):
-    fired = set().union(*(rules_fired(ds, n) for n in ("tower_failure", "packet_loss", "gate_stuck_open",
-                                                         "heartbeat_drop", "crusher_full")))
+    fired = set().union(*(rules_fired(ds, n) for n in FAULT_AND_ATTACK_DATASETS))
     assert fired == set(ALL)
 
 
@@ -63,7 +82,7 @@ def test_detection_code_never_touches_labels():
         if p.name in allowed:
             continue
         text = p.read_text(encoding="utf-8")
-        assert not re.search(r"fault_injected|fault_cleared|\.labels", text), p
+        assert not re.search(r"fault_injected|fault_cleared|attack_injected|attack_cleared|\.labels", text), p
 
 
 def test_run_file_opens_only_the_telemetry_file(ds, monkeypatch):

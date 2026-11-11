@@ -18,5 +18,8 @@
    "loss_max": 2.0
   }
  },
- "gate_open_empty_max_snapshots": 1
+ "gate_open_empty_max_snapshots": 1,
+ "modbus_clients": [
+  "127.0.0.2"
+ ]
 }

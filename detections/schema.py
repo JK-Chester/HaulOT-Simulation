@@ -5,7 +5,8 @@ from __future__ import annotations
 from datetime import datetime
 
 # Written by the simulator only so that results can be scored. A real monitoring system never sees them.
-GROUND_TRUTH_TYPES = frozenset({"fault_injected", "fault_cleared"})
+# fault_* comes from the FaultScheduler for faults; attack_* is the same mechanism for attacks (haulsim/faults.py).
+GROUND_TRUTH_TYPES = frozenset({"fault_injected", "fault_cleared", "attack_injected", "attack_cleared"})
 
 
 def epoch(ts: str) -> float:

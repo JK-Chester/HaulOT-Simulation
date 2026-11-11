@@ -44,11 +44,11 @@ def parse_allowed(allow_nets: list[str] | None) -> list:
 def check_address(text: str, allow_nets: list[str] | None = None, what: str = "target"):
     """Return the address if it is safe to use, else raise GuardError."""
     ip = _ip(text, what)
+    if ip.is_loopback:  # checked first: ::1 is also (correctly) flagged reserved by Python's ipaddress module
+        return ip
     if ip.is_unspecified or ip.is_multicast or ip.is_link_local or ip.is_reserved or \
             (ip.version == 4 and ip == ipaddress.ip_address("255.255.255.255")):
         raise GuardError(f"{what} {text} is a wildcard, broadcast, multicast, link-local or reserved address")
-    if ip.is_loopback:
-        return ip
     if any(ip in net for net in parse_allowed(allow_nets)):
         return ip
     raise GuardError(f"{what} {text} is not loopback and not inside an allowed lab network "

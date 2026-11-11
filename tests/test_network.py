@@ -48,8 +48,8 @@ def hmi_poll(c):  # what lab/hmi_client.py does each cycle, in small
     c.write_coil(0, True, device_id=1)  # a legitimate gate-open request
 
 
-def capture(path, frames, src, link=ETHERNET, ng=False, t0=1_700_000_000.0, extra=()):
-    pk = [(t0 + i * 0.1, src, 40000, "127.0.0.1", PORT, f) for i, f in enumerate(frames)]
+def capture(path, frames, src, link=ETHERNET, ng=False, t0=1_700_000_000.0, extra=(), step=0.1):
+    pk = [(t0 + i * step, src, 40000, "127.0.0.1", PORT, f) for i, f in enumerate(frames)]
     pk += [(t0 + 0.05, "127.0.0.1", PORT, src, 40000, b"\x00\x01\x00\x00\x00\x05\x01\x04\x02\x00\x01")]  # a response
     write_pcap(path, pk + list(extra), link, ng)
     return path
@@ -105,11 +105,29 @@ def test_attack_like_traffic_is_flagged_and_the_hmi_still_is_not(rig, tmp_path):
     assert {(a["evidence"]["unit"], a["evidence"]["function"]) for a in n01} == {(1, 5), (101, 5)}
 
 
-def test_a_flood_becomes_one_alert_with_a_count(rig, tmp_path):
+def test_repeated_unauthorised_writes_become_one_n01_alert_with_a_count(rig, tmp_path):
+    # spaced a second apart, like a real repeated-command attack (attacks/journal.py): not a flood, still N01
     allow = modbus_net.learn([capture(tmp_path / "b.pcap", sent_bytes(rig, hmi_poll), HMI)], PORT)
     flood = sent_bytes(rig, lambda c: [c.write_coil(0, True, device_id=1) for _ in range(40)])
-    (alert,) = modbus_net.check(capture(tmp_path / "f.pcap", flood, OTHER), allow)
+    (alert,) = modbus_net.check(capture(tmp_path / "f.pcap", flood, OTHER, step=1.0), allow)
     assert alert["rule_id"] == "N01" and alert["evidence"]["count"] == 40
+
+
+def test_a_read_burst_is_flagged_as_n04_not_flooded_with_n03(rig, tmp_path):
+    base = capture(tmp_path / "b.pcap", sent_bytes(rig, hmi_poll), HMI)
+    allow = modbus_net.learn([base], PORT)
+    assert allow["max_rate_2s"] >= 1
+    burst = sent_bytes(rig, lambda c: [c.read_input_registers(0, count=6, device_id=201) for _ in range(60)])
+    alerts = modbus_net.check(capture(tmp_path / "flood.pcap", burst, OTHER, step=0.02), allow)
+    n04 = [a for a in alerts if a["rule_id"] == "N04"]
+    assert n04 and all(a["rule_id"] in ("N03", "N04") for a in alerts)  # a probe or two before the burst crosses in
+    assert n04[0]["evidence"]["rate_2s"] > allow["max_rate_2s"]
+
+
+def test_n04_does_not_fire_on_a_second_baseline(rig, tmp_path):
+    allow = modbus_net.learn([capture(tmp_path / "b.pcap", sent_bytes(rig, hmi_poll), HMI)], PORT)
+    later = capture(tmp_path / "later.pcap", sent_bytes(rig, hmi_poll) * 3, HMI, t0=1_700_002_000.0)
+    assert modbus_net.check(later, allow) == []
 
 
 def test_cli_learn_then_check(rig, tmp_path, capsys):

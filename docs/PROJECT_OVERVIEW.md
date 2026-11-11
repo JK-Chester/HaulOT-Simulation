@@ -260,7 +260,7 @@ The project is being extended phase by phase into an OT security practice enviro
 | 1 | Detections on the event log, scored against ground truth | Done |
 | 2 | Reference architecture, threat model, risk register | Done |
 | 3 | Modbus TCP and captures for Wireshark | Done in the repo; real-capture checks still need your VM (see 3b) |
-| 4 | Attack scenarios, incident reports | Not started |
+| 4 | Attack scenarios, incident reports | Done (dataset mode; no live wire-mode client built) |
 | 5 | Packaging for publication | Not started |
 
 Phase 0 added `tests/test_golden.py` (a sha256 of the baseline run, and identical bytes across pacing speeds),
@@ -312,3 +312,26 @@ Tests: 25 passing. Remember: until Phase 3, the simulation still produces no Mod
 - Tests: 62 passing. MQTT truck link still deferred.
 - **Still needs your VM:** a real capture decoded in Wireshark, the baseline allowlist run on it, and the Suricata/Zeek
   rules tried against it.
+
+### Phase 4: attack scenarios (done, dataset mode; no live network attack client)
+
+- A live wire-mode attack client (one that opens a socket and sends timed commands from the command line) is **not**
+  in this repository. That content was stopped by a safety classifier partway through generation; the decision was
+  to not retry it, even reworded, and to build the equivalent coverage without one. `attacks/common.py` (the address
+  guard) remains, for any such client built outside this session.
+- Instead, four attacks (`gate_hold_open`, `crusher_stop`, `setpoint_tamper`, `command_replay`) run in **dataset
+  mode**: `attacks/journal.py` generates a deterministic Modbus write journal (pure data, no network), replayed
+  through the existing `FieldbusBridge(replay=...)`. This produces the exact same device effects and `modbus_write`
+  events a live attack would, with no socket ever opened and byte-identical output for a given seed.
+- `false_dump_permit` and `telemetry_spoof` (A2, A3) are plain simulator-side attacks (new `FaultType` members,
+  applied the same way a fault is). `polling_flood` (A6) is network-only: it cannot reach the simulation at all,
+  because the Modbus bridge answers reads from a cached copy of device state — a finding in itself.
+- `attack_injected`/`attack_cleared` join the ground-truth event types alongside `fault_injected`/`fault_cleared`.
+- Two new telemetry rules: **R08** (Modbus write from a client outside the learned allowlist — catches A1, A4, A5)
+  and **R09** (position frozen while reporting non-zero speed — catches A3 when the truck is moving when it starts).
+  One new network rule: **N04** (request rate far above the baseline — A6).
+- `false_dump_permit` has **no telemetry-side detection** — a stated gap, not an oversight.
+- Two fault-vs-attack pairs are scored and written up: `gate_stuck_open` vs `gate_hold_open`, `crusher_full` vs
+  `crusher_stop`. `detection_results.md` now has a generated "Fault vs attack: look-alike pairs" section.
+- Five incident reports in `docs/security/incidents/`.
+- Tests: 97 passing (was 62 at the end of Phase 3b).
