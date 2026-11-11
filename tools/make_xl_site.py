@@ -9,6 +9,7 @@ Extra operations: a second waste dump behind a gate, fuel/wash bay, explosives m
 areas as map-context polygons.
 
 Writes config/site_xl.geojson. Usage: python tools/make_xl_site.py. Everything here is invented."""
+import itertools
 import json
 import math
 from pathlib import Path
@@ -103,7 +104,7 @@ def bend(eid, bulge):
     """One smooth half-sine bulge sideways (metres): a sweeping curve, not a wiggle."""
     f = edge(eid); c = [xy(p) for p in f["geometry"]["coordinates"]]
     L = [0.0]
-    for a, b in zip(c, c[1:]):
+    for a, b in itertools.pairwise(c):
         L.append(L[-1] + math.dist(a, b))
     tot = L[-1]; n = max(4, int(tot / 60)); out = []
     for k in range(n + 1):
@@ -163,7 +164,7 @@ for p, c in zip(ps, cw):
 MIN_R = 95.0
 def resample(c, step):
     cum = [0.0]
-    for a, b in zip(c, c[1:]):
+    for a, b in itertools.pairwise(c):
         cum.append(cum[-1] + math.dist(a, b))
     out, j = [], 0
     for k in range(int(cum[-1] / step) + 1):
@@ -193,7 +194,7 @@ while it < 4000:
     it += 1
 min_r = min(radii(curve))
 sacc = [0.0]
-for a, b in zip(curve, curve[1:]):
+for a, b in itertools.pairwise(curve):
     sacc.append(sacc[-1] + math.dist(a, b))
 Ltot = sacc[-1]
 node_idx = [min(range(len(sacc)), key=lambda i: abs(sacc[i] - Ltot * k / (N_RAMP - 1))) for k in range(N_RAMP)]
@@ -201,7 +202,7 @@ ramp_pos = [curve[i] for i in node_idx]
 
 for k, (x, y) in enumerate(ramp_pos):
     node(f"R{k + 1}", "ramp", x, y)
-ramp_len = sum(math.dist(a, b) for a, b in zip(ramp_pos, ramp_pos[1:])) + math.dist(ramp_pos[-1], new_rim)
+ramp_len = sum(math.dist(a, b) for a, b in itertools.pairwise(ramp_pos)) + math.dist(ramp_pos[-1], new_rim)
 grade = round(100 * DEPTH / (Ltot + math.dist(ramp_pos[-1], new_rim)), 2)
 road("E03", "J-FLOOR", "R1", [], 0, 25)                                              # floor to the foot of the ramp
 for k in range(N_RAMP - 1):
