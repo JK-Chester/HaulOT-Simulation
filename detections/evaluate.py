@@ -100,6 +100,11 @@ def markdown(res: dict) -> str:
           "two snapshots."),
           ("- \"Detected by\" counts any rule alerting inside the window, not that the rule names the right cause. Read the "
           "rule docstrings for what each alert means."),
+          ("- R05 catches both gate faults through the gate's own fault report (`basis: self_report`), because a "
+          "stuck-closed gate is never commanded in the simulator. Its behavioural checks are covered by unit tests, "
+          "not by this table, and matter more against attacks."),
+          ("- A fault window includes a 60 s grace, so alerts from a neighbouring fault can land in it (for example R05 "
+          "in the `tower_down` window)."),
           ("- One short run per scenario on a 4-truck fixture site. These are working figures to show the method, not "
           "tuned or statistically meaningful rates."),
           ("- Faults here are availability faults. Integrity attacks (Phase 4) will test whether these rules separate "
