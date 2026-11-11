@@ -4,10 +4,11 @@ Every device's `snapshot()` is a flat dict. This is the Modbus layout served by 
 (`--modbus`). Addresses are fictional and start at 0 for each device; there is one unit ID per device. Values are scaled
 integers where the tables say so (x10, x100).
 
-**Function codes.** Input registers (function 4) are authoritative. The same values are also served as read-only holding
+**Function codes.** Input registers (function 4) are authoritative. The same values are also served as holding
 registers (function 3) at the same addresses, because many HMI tools read holding registers by default. Coils are read
-with function 1 and written with 5 or 15; discrete inputs are read with function 2. Every register is read-only, so
-writes with function 6 or 16 are refused (exception 2, illegal data address).
+with function 1 and written with 5 or 15; discrete inputs are read with function 2. Holding registers are read-only
+except the one noted under CrusherBin below; every other write with function 6 or 16 is refused (exception 2, illegal
+data address).
 
 **Unit IDs** follow the device ID: `GATE-nn` is unit `nn`, `CRUSHER-nn` is `100 + nn`, `TWR-nn` is `200 + nn`.
 A request for any other unit gets exception `0x0B` (no such device).
@@ -50,3 +51,4 @@ Read-only (`handle_command` always returns false): any write is refused with exc
 | `dump_permitted` | discrete input | 1 | 0 when full or `crusher_full` fault active |
 | `status` | input reg | 0 | 0 idle, 1 running, 2 full |
 | `level_pct` | input reg | 1 | x10 |
+| `high_level_setpoint_pct` | holding reg **(R/W)** | 0 | x10; the only writable register in the whole map (`set_high_level`, bounded 5 to 100). Not in `snapshot()`, so writing it does not change the baseline JSONL output — see `docs/security/incidents/A4_setpoint_tamper.md` |
