@@ -258,7 +258,7 @@ The project is being extended phase by phase into an OT security practice enviro
 |---|---|---|
 | 0 | Baseline: git, tests, golden-output and determinism guards, folders | Done (tag `v0.1-baseline`) |
 | 1 | Detections on the event log, scored against ground truth | Done |
-| 2 | Reference architecture, threat model, risk register | Not started |
+| 2 | Reference architecture, threat model, risk register | Done |
 | 3 | Modbus TCP and captures for Wireshark | Not started |
 | 4 | Attack scenarios, incident reports | Not started |
 | 5 | Packaging for publication | Not started |
@@ -278,3 +278,13 @@ Tests: 25 passing. Remember: until Phase 3, the simulation still produces no Mod
 - Finding: a stuck-closed gate is never commanded open (trucks stop first), so only the gate's own fault report reveals
   it. R05 therefore has a self-report check, tagged `basis: self_report`, besides its behavioural checks.
 - Tests: 38 passing.
+
+### Phase 2: architecture and threat model (done, documents only)
+
+- `docs/security/`: `architecture.md` (six zones, nine conduits, Mermaid diagram), `asset_inventory.md`, `threat_model.md`
+  (23 threats, `TM-01` to `TM-23`), `realism_notes.md` and `risk_register.md` (14 rated risks).
+- ATT&CK for ICS references were checked on attack.mitre.org (2026-11-11). The current list uses `T1692` Unauthorized
+  Message, `T1691` Block Operational Technology Message and `T1695` Block Communications; older IDs such as `T0855` are
+  not on it.
+- Gaps the threat model makes visible: integrity attacks (forged status, forged permit, forged reporting) have no
+  detection yet, which is what Phase 4 is for.

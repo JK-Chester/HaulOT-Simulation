@@ -1,7 +1,7 @@
 # Reference architecture: Salt Lake Pit (fictional)
 
-Status: **draft for review** (Phase 2). The asset inventory, threat model, realism notes and risk register are not
-written yet and will follow once this is agreed.
+Status: **approved** (Phase 2). Companion documents: [asset inventory](asset_inventory.md),
+[threat model](threat_model.md), [realism notes](realism_notes.md) and [risk register](risk_register.md).
 
 This is a fictional OT architecture for the simulated mine, written in the style of the IEC 62443 zone and conduit
 model: assets are grouped into **zones** of similar trust and criticality, and every path between zones is a
@@ -144,12 +144,10 @@ forgotten when the lab is moved onto a host-only network.
   (Phase 4).
 - **Never shown:** vehicle dynamics, perception and positioning, real vendor protocols, enterprise systems.
 
-## 7. Open questions for review
+## 7. Decisions on the review questions
 
-1. **Gate controllers in Z4 or their own zone?** They are safety-relevant (interlock with vehicles). I put them with
-   the crusher to keep the zone count at six; a separate "gate and access control" zone is a reasonable alternative.
-2. **Should the HMI be in the OT DMZ's reach for remote support (C3), or only the engineering workstation?** I drew
-   both, since remote support often needs to see the HMI.
-3. **Is the stand-in historian (the event log) worth drawing as a zone member at all?** It is the only thing that links
-   the detection work in Phase 1 to this architecture, so I kept it.
-4. **Are the illustrative SL-T numbers helpful, or noise until verified?** They are easy to remove.
+1. **Gate controllers** stay in Z4 with the crusher, to keep the zone count at six. A separate gate and access control
+   zone remains a reasonable alternative.
+2. **Remote access (C3)** reaches both the engineering workstation and the HMI, since remote support often needs to see the HMI.
+3. **The stand-in historian** (the event log) stays in the diagram: it links the Phase 1 detections to this architecture.
+4. **The SL-T numbers** stay, labelled illustrative and `TODO: verify`; they are easy to drop.
