@@ -249,3 +249,20 @@ tools/              site generators and road-drawing notes
 - **Directory listing instead of the viewer:** the viewer is at `/viewer/3d.html`, not `/`.
 - **Choppy motion:** try the Eco quality setting; the 3D view is GPU-heavy on weak machines.
 - **Tests:** `pytest` (SETUP.md expects 23 passing; not re-run in this session).
+
+## 14. Security lab build (docs/SECURITY_LAB_PLAN.md)
+
+The project is being extended phase by phase into an OT security practice environment.
+
+| Phase | Topic | Status |
+|---|---|---|
+| 0 | Baseline: git, tests, golden-output and determinism guards, folders | Done (tag `v0.1-baseline`) |
+| 1 | Detections on the event log, scored against ground truth | Not started |
+| 2 | Reference architecture, threat model, risk register | Not started |
+| 3 | Modbus TCP and captures for Wireshark | Not started |
+| 4 | Attack scenarios, incident reports | Not started |
+| 5 | Packaging for publication | Not started |
+
+Phase 0 added `tests/test_golden.py` (a sha256 of the baseline run, and identical bytes across pacing speeds),
+the `detections/`, `attacks/`, `lab/` and `docs/security/` folders, and `CLAUDE.md` with the standing rules.
+Tests: 25 passing. Remember: until Phase 3, the simulation still produces no Modbus traffic.
