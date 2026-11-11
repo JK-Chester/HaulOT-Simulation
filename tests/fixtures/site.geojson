@@ -1,0 +1,1257 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "pit_outline"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       122.427709,
+       -29.079281
+      ],
+      [
+       122.427584,
+       -29.078408
+      ],
+      [
+       122.427213,
+       -29.077561
+      ],
+      [
+       122.426607,
+       -29.076766
+      ],
+      [
+       122.425785,
+       -29.076048
+      ],
+      [
+       122.424772,
+       -29.075428
+      ],
+      [
+       122.423598,
+       -29.074925
+      ],
+      [
+       122.422299,
+       -29.074554
+      ],
+      [
+       122.420914,
+       -29.074327
+      ],
+      [
+       122.419486,
+       -29.074251
+      ],
+      [
+       122.418058,
+       -29.074327
+      ],
+      [
+       122.416674,
+       -29.074554
+      ],
+      [
+       122.415375,
+       -29.074925
+      ],
+      [
+       122.4142,
+       -29.075428
+      ],
+      [
+       122.413187,
+       -29.076048
+      ],
+      [
+       122.412365,
+       -29.076766
+      ],
+      [
+       122.411759,
+       -29.077561
+      ],
+      [
+       122.411388,
+       -29.078408
+      ],
+      [
+       122.411263,
+       -29.079281
+      ],
+      [
+       122.411388,
+       -29.080155
+      ],
+      [
+       122.411759,
+       -29.081002
+      ],
+      [
+       122.412365,
+       -29.081797
+      ],
+      [
+       122.413187,
+       -29.082515
+      ],
+      [
+       122.4142,
+       -29.083135
+      ],
+      [
+       122.415375,
+       -29.083638
+      ],
+      [
+       122.416674,
+       -29.084009
+      ],
+      [
+       122.418058,
+       -29.084235
+      ],
+      [
+       122.419486,
+       -29.084312
+      ],
+      [
+       122.420914,
+       -29.084235
+      ],
+      [
+       122.422299,
+       -29.084009
+      ],
+      [
+       122.423598,
+       -29.083638
+      ],
+      [
+       122.424772,
+       -29.083135
+      ],
+      [
+       122.425785,
+       -29.082515
+      ],
+      [
+       122.426607,
+       -29.081797
+      ],
+      [
+       122.427213,
+       -29.081002
+      ],
+      [
+       122.427584,
+       -29.080155
+      ],
+      [
+       122.427709,
+       -29.079281
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "salt_lake"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       122.404582,
+       -29.088085
+      ],
+      [
+       122.406638,
+       -29.083593
+      ],
+      [
+       122.405096,
+       -29.077305
+      ],
+      [
+       122.407151,
+       -29.071915
+      ],
+      [
+       122.397387,
+       -29.071915
+      ],
+      [
+       122.396359,
+       -29.081797
+      ],
+      [
+       122.399442,
+       -29.088085
+      ],
+      [
+       122.404582,
+       -29.088085
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "plant_area"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       122.432849,
+       -29.087636
+      ],
+      [
+       122.437988,
+       -29.087636
+      ],
+      [
+       122.437988,
+       -29.092127
+      ],
+      [
+       122.432849,
+       -29.092127
+      ],
+      [
+       122.432849,
+       -29.087636
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "WS-01",
+    "type": "workshop",
+    "name": "Workshop"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     122.435932,
+     -29.091229
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "J-PLANT",
+    "type": "junction"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     122.433876,
+     -29.088534
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "CRUSHER-01",
+    "type": "crusher",
+    "name": "Primary crusher bin"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     122.434904,
+     -29.089253
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "GP-01",
+    "type": "gate_point",
+    "name": "Main gate"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     122.439016,
+     -29.089432
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "J-RIM",
+    "type": "junction"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     122.429251,
+     -29.083773
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "J-RIMS",
+    "type": "junction"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     122.42738,
+     -29.081824
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "J-RIMN",
+    "type": "junction"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     122.427555,
+     -29.079102
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "J-DUMP",
+    "type": "junction"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     122.431101,
+     -29.079641
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "DMP-01",
+    "type": "dump",
+    "name": "NE waste dump"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     122.434699,
+     -29.07479
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R11",
+    "type": "ramp"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     122.425623,
+     -29.079722
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R10",
+    "type": "ramp"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     122.425109,
+     -29.080018
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R9",
+    "type": "ramp"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     122.423772,
+     -29.080961
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R8",
+    "type": "ramp"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     122.422128,
+     -29.081967
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R7",
+    "type": "ramp"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     122.42074,
+     -29.08186
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R6",
+    "type": "ramp"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     122.421357,
+     -29.080782
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R5",
+    "type": "ramp"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     122.421131,
+     -29.080359
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R4",
+    "type": "ramp"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     122.421233,
+     -29.079641
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R3",
+    "type": "ramp"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     122.421542,
+     -29.078805
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R2",
+    "type": "ramp"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     122.420976,
+     -29.078563
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R1",
+    "type": "ramp"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     122.420103,
+     -29.078518
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "PF-A",
+    "type": "pit_face",
+    "material": "ore",
+    "name": "Pit floor face A"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     122.41743,
+     -29.079147
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "PF-B",
+    "type": "pit_face",
+    "material": "waste",
+    "name": "Pit floor face B"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     122.418253,
+     -29.078653
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "J-FLOOR",
+    "type": "junction"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     122.419075,
+     -29.078724
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "TWR-01",
+    "type": "tower",
+    "name": "Pit west tower"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     122.416916,
+     -29.077754
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "TWR-02",
+    "type": "tower",
+    "name": "Pit east tower"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     122.429765,
+     -29.081797
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "TWR-03",
+    "type": "tower",
+    "name": "Plant tower"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     122.435418,
+     -29.088983
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E01",
+    "from": "PF-A",
+    "to": "J-FLOOR",
+    "length_m": 172,
+    "speed_limit_kmh": 25,
+    "grade_pct": 0,
+    "one_way": false
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      122.41743,
+      -29.079147
+     ],
+     [
+      122.417944,
+      -29.078832
+     ],
+     [
+      122.419075,
+      -29.078724
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E02",
+    "from": "PF-B",
+    "to": "J-FLOOR",
+    "length_m": 80,
+    "speed_limit_kmh": 25,
+    "grade_pct": 0,
+    "one_way": false
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      122.418253,
+      -29.078653
+     ],
+     [
+      122.419075,
+      -29.078724
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E03",
+    "from": "J-FLOOR",
+    "to": "R1",
+    "length_m": 111,
+    "speed_limit_kmh": 25,
+    "grade_pct": 4,
+    "one_way": false
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      122.419075,
+      -29.078724
+     ],
+     [
+      122.419589,
+      -29.078428
+     ],
+     [
+      122.420103,
+      -29.078518
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E04",
+    "from": "R1",
+    "to": "R2",
+    "length_m": 97,
+    "speed_limit_kmh": 20,
+    "grade_pct": 8,
+    "one_way": false,
+    "single_lane": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      122.420103,
+      -29.078518
+     ],
+     [
+      122.420617,
+      -29.078338
+     ],
+     [
+      122.420976,
+      -29.078563
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E05",
+    "from": "R2",
+    "to": "R3",
+    "length_m": 73,
+    "speed_limit_kmh": 20,
+    "grade_pct": 8,
+    "one_way": false,
+    "single_lane": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      122.420976,
+      -29.078563
+     ],
+     [
+      122.421336,
+      -29.078518
+     ],
+     [
+      122.421542,
+      -29.078805
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E06",
+    "from": "R3",
+    "to": "R4",
+    "length_m": 100,
+    "speed_limit_kmh": 20,
+    "grade_pct": 8,
+    "one_way": false,
+    "single_lane": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      122.421542,
+      -29.078805
+     ],
+     [
+      122.42149,
+      -29.079236
+     ],
+     [
+      122.421233,
+      -29.079641
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E07",
+    "from": "R4",
+    "to": "R5",
+    "length_m": 81,
+    "speed_limit_kmh": 20,
+    "grade_pct": 8,
+    "one_way": false,
+    "single_lane": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      122.421233,
+      -29.079641
+     ],
+     [
+      122.421131,
+      -29.080359
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E08",
+    "from": "R5",
+    "to": "R6",
+    "length_m": 52,
+    "speed_limit_kmh": 20,
+    "grade_pct": 8,
+    "one_way": false,
+    "single_lane": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      122.421131,
+      -29.080359
+     ],
+     [
+      122.421357,
+      -29.080782
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E09",
+    "from": "R6",
+    "to": "R7",
+    "length_m": 134,
+    "speed_limit_kmh": 20,
+    "grade_pct": 8,
+    "one_way": false,
+    "single_lane": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      122.421357,
+      -29.080782
+     ],
+     [
+      122.421028,
+      -29.081347
+     ],
+     [
+      122.42074,
+      -29.08186
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E10",
+    "from": "R7",
+    "to": "R8",
+    "length_m": 151,
+    "speed_limit_kmh": 20,
+    "grade_pct": 8,
+    "one_way": false,
+    "single_lane": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      122.42074,
+      -29.08186
+     ],
+     [
+      122.421336,
+      -29.082201
+     ],
+     [
+      122.422128,
+      -29.081967
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E11",
+    "from": "R8",
+    "to": "R9",
+    "length_m": 198,
+    "speed_limit_kmh": 20,
+    "grade_pct": 8,
+    "one_way": false,
+    "single_lane": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      122.422128,
+      -29.081967
+     ],
+     [
+      122.422981,
+      -29.081617
+     ],
+     [
+      122.423772,
+      -29.080961
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E12",
+    "from": "R9",
+    "to": "R10",
+    "length_m": 167,
+    "speed_limit_kmh": 20,
+    "grade_pct": 8,
+    "one_way": false,
+    "single_lane": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      122.423772,
+      -29.080961
+     ],
+     [
+      122.42442,
+      -29.080449
+     ],
+     [
+      122.425109,
+      -29.080018
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E13",
+    "from": "R10",
+    "to": "R11",
+    "length_m": 60,
+    "speed_limit_kmh": 20,
+    "grade_pct": 8,
+    "one_way": false,
+    "single_lane": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      122.425109,
+      -29.080018
+     ],
+     [
+      122.425623,
+      -29.079722
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E14",
+    "from": "R11",
+    "to": "J-RIMN",
+    "length_m": 200,
+    "speed_limit_kmh": 40,
+    "grade_pct": 3,
+    "one_way": false
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      122.425623,
+      -29.079722
+     ],
+     [
+      122.426578,
+      -29.079371
+     ],
+     [
+      122.427555,
+      -29.079102
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E15",
+    "from": "J-RIMN",
+    "to": "J-RIMS",
+    "length_m": 304,
+    "speed_limit_kmh": 40,
+    "grade_pct": 0,
+    "one_way": false
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      122.427555,
+      -29.079102
+     ],
+     [
+      122.427504,
+      -29.080449
+     ],
+     [
+      122.42738,
+      -29.081824
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E16",
+    "from": "J-RIMS",
+    "to": "J-RIM",
+    "length_m": 286,
+    "speed_limit_kmh": 40,
+    "grade_pct": 0,
+    "one_way": false
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      122.42738,
+      -29.081824
+     ],
+     [
+      122.428223,
+      -29.082964
+     ],
+     [
+      122.429251,
+      -29.083773
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E17",
+    "from": "J-RIM",
+    "to": "J-PLANT",
+    "length_m": 699,
+    "speed_limit_kmh": 40,
+    "grade_pct": 0,
+    "one_way": false
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      122.429251,
+      -29.083773
+     ],
+     [
+      122.431307,
+      -29.08539
+     ],
+     [
+      122.432849,
+      -29.087186
+     ],
+     [
+      122.433876,
+      -29.088534
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E18",
+    "from": "J-RIM",
+    "to": "J-DUMP",
+    "length_m": 496,
+    "speed_limit_kmh": 40,
+    "grade_pct": 2,
+    "one_way": false
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      122.429251,
+      -29.083773
+     ],
+     [
+      122.430073,
+      -29.081347
+     ],
+     [
+      122.431101,
+      -29.079641
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E19",
+    "from": "J-DUMP",
+    "to": "DMP-01",
+    "length_m": 818,
+    "speed_limit_kmh": 35,
+    "grade_pct": 0,
+    "one_way": false
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      122.431101,
+      -29.079641
+     ],
+     [
+      122.430998,
+      -29.077305
+     ],
+     [
+      122.431307,
+      -29.075329
+     ],
+     [
+      122.434699,
+      -29.07479
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E20",
+    "from": "J-PLANT",
+    "to": "CRUSHER-01",
+    "length_m": 128,
+    "speed_limit_kmh": 15,
+    "grade_pct": 0,
+    "one_way": false,
+    "gate_id": "GATE-01"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      122.433876,
+      -29.088534
+     ],
+     [
+      122.434904,
+      -29.089253
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E21",
+    "from": "J-PLANT",
+    "to": "WS-01",
+    "length_m": 364,
+    "speed_limit_kmh": 15,
+    "grade_pct": 0,
+    "one_way": false,
+    "gate_id": "GATE-02"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      122.433876,
+      -29.088534
+     ],
+     [
+      122.435213,
+      -29.089881
+     ],
+     [
+      122.435932,
+      -29.091229
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E22",
+    "from": "J-PLANT",
+    "to": "GP-01",
+    "length_m": 510,
+    "speed_limit_kmh": 30,
+    "grade_pct": 0,
+    "one_way": false
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      122.433876,
+      -29.088534
+     ],
+     [
+      122.436446,
+      -29.088983
+     ],
+     [
+      122.439016,
+      -29.089432
+     ]
+    ]
+   }
+  }
+ ]
+}

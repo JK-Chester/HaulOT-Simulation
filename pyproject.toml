@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "haulsim"
+version = "0.1.0"
+description = "HaulSim OT: fictional autonomous haulage simulation for OT/ICS security analysis"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2", "networkx>=3", "pyyaml>=6"]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[tool.setuptools.packages.find]
+include = ["haulsim*"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

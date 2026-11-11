@@ -1,0 +1,86 @@
+"""CLI: python -m haulsim run <scenario.yaml> | validate-graph <site.geojson>."""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+from .graph import GraphError, read_geojson, validate
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="haulsim", description=__doc__)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    r = sub.add_parser("run", help="run a scenario and write JSON Lines events")
+    r.add_argument("scenario")
+    r.add_argument("--out", help="events file (default: scenario 'output')")
+    r.add_argument("--seed", type=int)
+    r.add_argument("--speed", type=float, help="sim seconds per real second; 0 = unthrottled")
+    r.add_argument("--duration", type=float, help="override duration_s")
+    r.add_argument("--quiet", action="store_true", help="do not echo events to stdout")
+    lv = sub.add_parser("live", help="run paced and serve the viewer with manual fault triggers")
+    lv.add_argument("scenario")
+    lv.add_argument("--port", type=int, default=8765)
+    lv.add_argument("--speed", type=float, default=20, help="sim seconds per real second")
+    lv.add_argument("--seed", type=int)
+    lv.add_argument("--hours", type=float, help="stop the server after this many hours (default: run until stopped)")
+    lv.add_argument("--site", help="road graph GeoJSON to use instead of the scenario's")
+    ns = sub.add_parser("new-site", help="write a small starter site around a lat/lon")
+    ns.add_argument("lat", type=float)
+    ns.add_argument("lon", type=float)
+    ns.add_argument("--out", default="config/new_site.geojson")
+    ns.add_argument("--force", action="store_true", help="overwrite an existing file")
+    v = sub.add_parser("validate-graph", help="check a road graph GeoJSON file")
+    v.add_argument("geojson")
+    a = ap.parse_args(argv)
+
+    if a.cmd == "validate-graph":
+        try:
+            issues = validate(*read_geojson(a.geojson))
+        except GraphError as e:
+            print(f"error: {e}", file=sys.stderr)
+            return 1
+        for i in issues:
+            print(f"{i.level}: {i.message}")
+        errors = sum(i.level == "error" for i in issues)
+        print(f"{a.geojson}: {errors} error(s), {len(issues) - errors} warning(s)", file=sys.stderr)
+        return 1 if errors else 0
+
+    if a.cmd == "new-site":
+        import json
+
+        from .newsite import starter
+        out = Path(a.out)
+        if out.exists() and not a.force:
+            print(f"error: {out} exists (use --force to overwrite)", file=sys.stderr)
+            return 1
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(starter(a.lat, a.lon), indent=1) + "\n")
+        print(f"wrote {out}; run: python -m haulsim live <scenario.yaml> --site {out}")
+        return 0
+
+    if a.cmd == "live":
+        from .config import load_scenario
+        from .graph import load_graph
+        from .live import serve
+        sc = load_scenario(a.scenario)
+        sc = sc.model_copy(update={"speed": a.speed, "duration_s": 1e9,
+                                   
+                                   **({"seed": a.seed} if a.seed is not None else {}),
+                                   **({"site": str(Path(a.site).resolve())} if a.site else {})})
+        serve(sc, load_graph(sc.site_path()), a.port, hours=a.hours)
+        return 0
+
+    from .sim import run_scenario
+    try:
+        run_scenario(a.scenario, a.out, stdout=not a.quiet, speed=a.speed, seed=a.seed,
+                     duration_s=a.duration)
+    except (GraphError, ValueError, OSError) as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

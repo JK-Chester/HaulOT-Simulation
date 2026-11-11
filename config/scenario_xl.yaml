@@ -1,0 +1,15 @@
+# Busier site: 4 pit faces, 2 waste dumps (north one behind GATE-03), 2 workshops, 8 towers, 8 trucks.
+# Baseline: no faults. speed 0 runs as fast as possible; use e.g. speed: 10 for paced output.
+seed: 42
+duration_s: 86400
+speed: 0
+trucks: 8
+site: site_xl.geojson
+min_gap_m: 60       # standstill gap, centre to centre; haul trucks are ~15 m long, so this is several truck lengths
+headway_s: 4        # following distance = min_gap_m + speed * headway_s (about 80 m at 17 km/h)
+queue_gap_m: 70     # spacing of trucks waiting for a busy face, dump or crusher
+tower_range_m: 800  # tower coverage radius: leaves the pit floor and plant each covered by one tower only
+output: out/events_xl.jsonl
+# No exclusion zones: the roads are editable, so a fixed zone could end up across one and halt trucks for good.
+# To try one, add: exclusion_zones: [{id: BLAST-N, polygon: [[lat, lon], ...], active_until: 600}]
+faults: []

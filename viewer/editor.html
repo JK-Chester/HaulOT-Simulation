@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HaulSim OT site editor</title>
+<style>
+:root{--bg:#e6ecf0;--fg:#17202a;--mut:#667382;--card:#ffffffea;--line:#d3dbe3;--acc:#0e9f8e;--accfg:#fff;--bad:#d64545;--ok:#2e9e6a;--sh:0 6px 24px #1b2a3a2e;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#10161d;--fg:#e8eef4;--mut:#8b9aa8;--card:#18212bea;--line:#2c3945;--acc:#27c4b0;--accfg:#06201c;--bad:#ff6b6b;--ok:#4fd08f;--sh:0 6px 24px #0009}}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--fg);font:13px/1.35 system-ui,sans-serif}
+#map{position:fixed;inset:0}canvas{width:100%;height:100%;display:block;touch-action:none}
+.panel{position:fixed;background:var(--card);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh)}
+button,select,input{font:inherit;color:inherit}
+button,select{border:1px solid var(--line);background:#8881;border-radius:9px;padding:4px 9px}
+button{cursor:pointer}button:hover:not(:disabled){background:#8882}button:disabled{opacity:.4;cursor:default}
+input{border:1px solid var(--line);background:#8881;border-radius:7px;padding:3px 6px}
+#bar{top:12px;left:50%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;padding:6px 10px;white-space:nowrap}
+#bar b{margin-right:4px}#bar input[type=range]{width:160px}
+#clock{font-variant-numeric:tabular-nums;min-width:64px;text-align:center}
+#editbar{left:12px;top:64px;width:270px;max-height:calc(100% - 190px);overflow:auto;padding:4px 14px 12px}
+#side{right:12px;top:64px;bottom:34px;width:300px;overflow:auto;padding:4px 14px 12px}
+h2{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--mut);margin:14px 0 6px}
+table{width:100%;border-collapse:collapse}td{padding:2px 4px;border-bottom:1px solid var(--line)}
+#log{font:12px ui-monospace,monospace;max-height:220px;overflow:auto}
+#attr{position:fixed;left:8px;bottom:6px;font-size:10px;background:#fffc;color:#222;padding:1px 5px;border-radius:5px}#attr a{color:#222}
+#ctx{position:fixed;z-index:10;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:10px;box-shadow:var(--sh);padding:4px;min-width:190px}
+#ctx button{display:block;width:100%;text-align:left;background:none;border:0;padding:5px 8px;border-radius:6px}
+#ctx .mh{padding:3px 8px;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+#props label{display:inline-block;margin:2px 8px 2px 0}#props input[type=number]{width:64px}
+.row{margin:6px 0}.hint{color:var(--mut);font-size:12px}
+.bad{color:var(--bad);font-weight:600}.ok{color:var(--ok)}
+#tb,.fly,#emsg{z-index:5}
+#tb{bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:6px;align-items:flex-end;padding:8px}
+#tb .grp{display:flex;gap:6px;align-items:flex-end}#tb .sep{width:1px;align-self:stretch;background:var(--line);margin:0 2px}
+.tbtn{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:54px;padding:7px 6px 5px;border-radius:11px;font-size:10px}
+.tbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tbtn.on{background:var(--acc);color:var(--accfg);border-color:var(--acc)}.tbtn.on:hover{background:var(--acc)!important}
+.fly{bottom:106px;left:50%;transform:translateX(-50%);display:flex;gap:6px;padding:8px;flex-wrap:wrap;max-width:min(560px,92vw);justify-content:center}
+.fly button{display:flex;align-items:center;gap:6px}.fly button.on{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
+.fly i{width:10px;height:10px;border-radius:50%;border:2px solid #fff;box-sizing:content-box}
+#emsg{bottom:160px;left:50%;transform:translateX(-50%);padding:5px 12px;border-radius:999px;max-width:min(640px,92vw);text-align:center}
+#emsg:empty{display:none}#emsg.fl{bottom:106px}
+#tinfo{left:12px;bottom:30px;padding:8px 12px}
+@media (max-width:900px){#side{display:none}#editbar{display:none}#bar input[type=range]{width:80px}}
+</style></head><body>
+<div id="map"><canvas id="c"></canvas><div id="attr"></div></div>
+<div id="bar" class="panel"><b>HaulSim OT</b><button id="play">Pause</button><select id="spd"><option>1</option><option>5</option><option selected>20</option><option>60</option><option>200</option></select><span id="spdx">×</span>
+<input id="seek" type="range" min="0" value="0" step="1"><span id="clock"></span>
+<button id="zin" title="Zoom in">+</button><button id="zout" title="Zoom out">−</button><button id="zfit" title="Fit the site">Fit</button>
+<select id="bg"><option value="osm">Street</option><option value="sat">Satellite</option><option value="img" hidden>Site image</option><option value="">No map</option></select>
+<label><input type="checkbox" id="night"> Night</label><a href="3d.html" style="color:inherit">3D view</a></div>
+<div id="ctx" hidden></div>
+<div id="editbar" class="panel" hidden>
+<h2>Fleet and map</h2>
+<div class="row">Trucks <input id="ntrucks" type="number" min="1" max="9" style="width:50px"> <button id="ntapply">Apply</button></div>
+<div class="row">Go to <input id="goto" placeholder="lat, lon" style="width:130px"> <button id="gogo">Go</button></div>
+<div id="ehint" hidden><h2>Editing</h2><div class="hint">Shortcuts: V select, R road, P place, B bulldoze, Esc cancel, Ctrl/Cmd+Z undo. Select tool: drag nodes and white points, drag a hollow dot to bend a road, double-click a road to add a point, Shift-click a point to remove it, right-click for more. Road tool snaps to nodes and splits roads where you click.</div></div>
+<div id="props"></div></div>
+<div id="tinfo" class="panel" hidden></div>
+<div id="emsg" class="panel"></div>
+<div id="placefly" class="panel fly" hidden></div>
+<div id="roadfly" class="panel fly" hidden></div>
+<select id="ntype" hidden></select>
+<div id="tb" class="panel" hidden>
+<button id="ebtn" class="tbtn"><svg viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></svg><span>Edit site</span></button>
+<div id="etools" class="grp" hidden><i class="sep"></i>
+<button class="tbtn" data-tool="select"><svg viewBox="0 0 24 24"><path d="M6 4l12 7-5.5 1.5L10 18z"/></svg>Select</button>
+<button class="tbtn" data-tool="road"><svg viewBox="0 0 24 24"><path d="M8 21L10 3M16 21L14 3M12 6v2M12 11v2M12 16v2"/></svg>Road</button>
+<button class="tbtn" data-tool="node"><svg viewBox="0 0 24 24"><path d="M12 21s-6-6.5-6-11a6 6 0 0 1 12 0c0 4.500-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg>Place</button>
+<button class="tbtn" data-tool="bulldoze"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Bulldoze</button>
+<button id="eadd" class="tbtn"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>Add points</button><i class="sep"></i>
+<button id="eundo" class="tbtn"><svg viewBox="0 0 24 24"><path d="M9 6L4 11l5 5M4 11h10a6 6 0 0 1 0 9h-3"/></svg>Undo</button>
+<button id="eredo" class="tbtn"><svg viewBox="0 0 24 24"><path d="M15 6l5 5-5 5M20 11H10a6 6 0 0 0 0 9h3"/></svg>Redo</button><i class="sep"></i>
+<button id="erev" class="tbtn"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.200M4 4v4h4"/></svg>Revert</button>
+<button id="esave" class="tbtn"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"/></svg>Save</button></div></div>
+<div id="side" class="panel"><div id="trigger" hidden><h2>Trigger event</h2>
+<select id="ftype"></select> <select id="ftarget"></select><br>
+<label>for <input id="fdur" type="number" min="1" value="60" style="width:60px"> s</label>
+<label id="fvl" hidden><input id="fval" type="number" style="width:60px"> <span id="funit"></span></label>
+<button id="fgo">Trigger</button><div id="fmsg"></div></div>
+<h2>Trucks</h2><table id="trucks"></table>
+<h2>Devices</h2><table id="devs"></table>
+<h2>Events</h2><div id="log"></div></div>
+<script>
+const $=id=>document.getElementById(id), cv=$('c'), g=cv.getContext('2d');
+const PQ=new URLSearchParams(location.search);
+const EVENTS=PQ.get('events')||'../out/events_tower_failure.jsonl';
+const COL={pit_face:'#b8860b',junction:'#888',ramp:'#8a6d3b',crusher:'#6a3d9a',dump:'#7a5230',workshop:'#2c7fb8',gate_point:'#2e8b57',tower:'#c0392b'};
+const PREFIX={pit_face:'PF',junction:'J',ramp:'R',crusher:'CRUSHER',dump:'DMP',workshop:'WS',gate_point:'GP',tower:'TWR'};
+const SC={IDLE:'#999',STOPPED_SAFE:'#e11',QUEUE:'#e6a100',LOADING:'#e6a100',DUMPING:'#6a3d9a',TRAVEL_LOADED:'#d95f02',TRAVEL_EMPTY:'#1b9e77',TRAVEL_TO_FACE:'#1b9e77'};
+let LIVE=false,since=0,site,ev=[],t0,tEnd,T=0,pos=0,playing=true,S,view,epoch,paused=false,TRANGE=1000;
+let ctrl=null,curved=false,trails={},selT=null,cur=null,hot=null,roadType=0,editing=false,drag=null,pan=null,dropT=null,gesture=null,depth=0,undo=[],redo=[],sel=null,tool=null,roadFrom=null,V=null,K=Math.cos(29.08*Math.PI/180);
+const LAT0=-29.08,LON0=122.42,m2ll=(x,y)=>[LON0+x/(111320*Math.cos(LAT0*Math.PI/180)),LAT0+y/111320];
+const sec=e=>(Date.parse(e.ts)-t0)/1000, R6=v=>Math.round(v*1e6)/1e6, post=(u,b)=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
+const pts=()=>site.features.filter(f=>f.geometry.type==='Point'), roads=()=>site.features.filter(f=>f.geometry.type==='LineString');
+const siteUrl=()=>(LIVE?'/api/site':'../config/site.geojson')+'?'+Date.now();
+function reset(){trails={};S={trucks:{},dev:{},log:[]};pos=0;T=0}
+function apply(e){
+  if(e.type==='truck_telemetry')S.trucks[e.source]=e.data;
+  else if(e.type==='device_snapshot')Object.assign(S.dev[e.source]??={},e.data);
+  else{
+    if(e.type==='state_change'&&!e.source.startsWith('HT')){(S.dev[e.source]??={})[e.data.field]=e.data.to;return}
+    if(['safe_stop','fault_injected','fault_cleared','alarm','dispatch'].includes(e.type)||(e.type==='state_change'&&e.data.reason==='recovered'))
+      S.log.push(e);
+  }
+}
+function advance(to){while(pos<ev.length&&sec(ev[pos])<=to)apply(ev[pos++])}
+
+// ---- view: V = world centre (x=lon*K, y=lat) and sc = px per world degree ----
+const mapH=()=>cv.height;
+function layout(){
+  const W=cv.width,H=mapH();
+  view=(lon,lat)=>[W/2+(lon*K-V.x)*V.sc,H/2-(lat-V.y)*V.sc];
+  view.inv=(px,py)=>[((px-W/2)/V.sc+V.x)/K,V.y-(py-H/2)/V.sc];
+  view.ppm=V.sc/111320;
+}
+function fit(reset){
+  const r=cv.getBoundingClientRect(),d=devicePixelRatio;cv.width=r.width*d;cv.height=r.height*d;
+  if(!V||reset){
+    if(cv.width<50||mapH()<50)return; // pane hidden or not laid out yet: try again on the next resize
+    const P=pts().map(f=>f.geometry.coordinates);
+    if(P.length)K=Math.cos(P.reduce((a,p)=>a+p[1],0)/P.length*Math.PI/180);
+    const B=P.concat(imgFeature()?imgFeature().geometry.coordinates[0]:[]); // fit the site image too when there is one
+    let x0=Math.min(...B.map(p=>p[0]*K)),x1=Math.max(...B.map(p=>p[0]*K)),y0=Math.min(...B.map(p=>p[1])),y1=Math.max(...B.map(p=>p[1]));
+    if(!P.length){x0=x1=LON0*K;y0=y1=LAT0}
+    if(PQ.get('box')){const[a,b,c,e]=PQ.get('box').split(',').map(Number),A=m2ll(a,b),B=m2ll(c,e);x0=A[0]*K;x1=B[0]*K;y0=A[1];y1=B[1]}
+    const w=Math.max(x1-x0,0.004),h=Math.max(y1-y0,0.004),pad=PQ.get('box')?1:1.35;
+    const sc=Math.min(cv.width/(w*pad),mapH()/(h*pad));
+    V={x:(x0+x1)/2,y:(y0+y1)/2,sc,sc0:sc};
+  }
+  layout();
+}
+function zoom(f,px=cv.width/2,py=mapH()/2){
+  const w=view.inv(px,py);V.sc=Math.max(V.sc0/4,Math.min(111320*12*devicePixelRatio,V.sc*f));
+  V.x=w[0]*K-(px-cv.width/2)/V.sc;V.y=w[1]+(py-mapH()/2)/V.sc;layout()}
+
+// ---- basemap tiles: loaded in the browser at runtime, never stored in the repo. Check each provider's terms. ----
+const BASE={
+  osm:{maxZ:19,url:(z,x,y)=>`https://tile.openstreetmap.org/${z}/${x}/${y}.png`,alpha:.7,
+    attr:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'},
+  sat:{maxZ:17,url:(z,x,y)=>`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`,alpha:.9,
+    attr:'Imagery © Esri, Maxar, Earthstar Geographics, and the GIS User Community'}};
+BASE.img={attr:'Fictional site image generated by tools/make_fictional_site.py (not real imagery)'};
+const imgFeature=()=>site.features.find(f=>f.properties.kind==='basemap_image'),imgs={};
+function drawSiteImage(){const f=imgFeature();if(!f)return;const src=f.properties.src;
+  if(!imgs[src]){imgs[src]=new Image();imgs[src].src='../config/'+src}const im=imgs[src];if(!im.complete||!im.naturalWidth)return;
+  const c=f.geometry.coordinates[0],lons=c.map(p=>p[0]),lats=c.map(p=>p[1]);
+  const[x1,y1]=view(Math.min(...lons),Math.max(...lats)),[x2,y2]=view(Math.max(...lons),Math.min(...lats));g.drawImage(im,x1,y1,x2-x1,y2-y1)}
+const tiles={};
+function tile(b,z,x,y){const k=`${b}/${z}/${x}/${y}`;if(!tiles[k]){const im=new Image();im.src=BASE[b].url(z,x,y);tiles[k]=im}return tiles[k]}
+function drawTiles(){
+  const b=$('bg').value;$('attr').innerHTML=b?BASE[b].attr:'';$('attr').hidden=!b;
+  if(!b)return;
+  if(b==='img')return drawSiteImage();
+  const lat0=V.y,a=view.inv(0,0),c=view.inv(cv.width,mapH());
+  let z=Math.max(3,Math.min(BASE[b].maxZ,Math.round(Math.log2(156543.03*Math.cos(lat0*Math.PI/180)*view.ppm)))),n=2**z;
+  const tx=lon=>Math.floor((lon+180)/360*n),ty=lat=>Math.floor((1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*n);
+  const lon=x=>x/n*360-180,lat=y=>Math.atan(Math.sinh(Math.PI*(1-2*y/n)))*180/Math.PI;
+  // zoomed far out: use a coarser tile level instead of flooding the provider with requests
+  while(z>3&&(tx(c[0])-tx(a[0])+1)*(ty(c[1])-ty(a[1])+1)>80){z--;n=2**z}
+  g.globalAlpha=BASE[b].alpha;
+  for(let x=tx(a[0]);x<=tx(c[0]);x++)for(let y=ty(a[1]);y<=ty(c[1]);y++){
+    const im=tile(b,z,x,y);if(!im.complete||!im.naturalWidth)continue;
+    const [x1,y1]=view(lon(x),lat(y)),[x2,y2]=view(lon(x+1),lat(y+1));g.drawImage(im,x1,y1,x2-x1,y2-y1)}
+  g.globalAlpha=1;
+}
+function grid(){ // ?bare=1&box=xmin,ymin,xmax,ymax (metres from the original site centre): tracing aid
+  const d=devicePixelRatio,[a,b,c,e]=(PQ.get('box')||'-1000,-1000,2000,1000').split(',').map(Number);
+  g.font=`${11*d}px system-ui`;g.lineWidth=d;
+  for(let x=Math.ceil(a/100)*100;x<=c;x+=100){const P=view(...m2ll(x,0));g.strokeStyle=x%500?'#fff4':'#ff04';g.beginPath();g.moveTo(P[0],0);g.lineTo(P[0],cv.height);g.stroke();g.fillStyle='#ff0';g.strokeStyle='#000';g.lineWidth=3*d;g.strokeText(x,P[0]+2,12*d);g.fillText(x,P[0]+2,12*d);g.lineWidth=d}
+  for(let y=Math.ceil(b/100)*100;y<=e;y+=100){const P=view(...m2ll(0,y));g.strokeStyle=y%500?'#fff4':'#ff04';g.beginPath();g.moveTo(0,P[1]);g.lineTo(cv.width,P[1]);g.stroke();g.fillStyle='#0ff';g.strokeStyle='#000';g.lineWidth=3*d;g.strokeText(y,2,P[1]-2);g.fillText(y,2,P[1]-2);g.lineWidth=d}
+}
+const segs=f=>f.geometry.coordinates.map(c=>view(...c));
+function draw(){
+  g.clearRect(0,0,cv.width,cv.height);const d=devicePixelRatio;drawTiles();if(PQ.has('bare')){grid();return}
+  const fg=getComputedStyle(document.body).color,bg=$('bg').value;
+  for(const f of site.features){const p=f.properties,G=f.geometry;
+    if(G.type==='Polygon'&&!bg&&p.kind!=='basemap_image'){g.beginPath();G.coordinates[0].forEach((c,i)=>g[i?'lineTo':'moveTo'](...view(...c)));
+      g.fillStyle=p.kind==='salt_lake'?'#cfe0e855':p.kind==='pit_outline'?'#a0896822':'#8883';g.fill();g.strokeStyle='#8886';g.stroke()}}
+  const night=$('night').checked;
+  if(night){g.fillStyle='#0a1430b0';g.fillRect(0,0,cv.width,cv.height)}
+  for(const f of roads()){const p=f.properties,c=segs(f),gd=p.gate_id&&S.dev[p.gate_id],w=Math.max(3,Math.min(16,(p.single_lane?6:11)*view.ppm))*d;
+    g.beginPath();c.forEach((q,i)=>g[i?'lineTo':'moveTo'](...q));g.lineCap=g.lineJoin='round';
+    g.strokeStyle=night?'#05080d':'#38404c';g.lineWidth=w+3*d;g.stroke();
+    g.strokeStyle=!p.gate_id?(night?'#4a5566':'#7b8594'):gd?.state==='fault'?'#e11':gd?.position_pct>=100?'#2e9e6a':'#e6a100';g.lineWidth=w;g.stroke();
+    if(w>6*d&&!p.single_lane){g.strokeStyle='#f2d36bcc';g.lineWidth=d;g.setLineDash([6*d,6*d]);g.stroke();g.setLineDash([])}}
+  g.lineWidth=d;
+  for(const f of pts()){const p=f.properties,[x,y]=view(...f.geometry.coordinates),dv=S.dev[p.id];
+    if(p.type==='tower'){const bad=dv&&dv.status!=='up';
+      g.beginPath();g.arc(x,y,(p.range_m||TRANGE)*view.ppm,0,7);g.strokeStyle=dv?.status==='down'?'#e1111188':bad?'#e6a10088':'#c0392b33';g.setLineDash([4*d,4*d]);g.stroke();g.setLineDash([])}
+    g.beginPath();g.arc(x,y,(p.type==='junction'?3.5:6)*d,0,7);g.fillStyle=COL[p.type];g.fill();g.lineWidth=2*d;g.strokeStyle='#fff';g.stroke();g.lineWidth=d;
+    if(p.type==='junction'&&!editing)continue;g.fillStyle=night?'#fff':fg;g.font=`${10*d}px system-ui`;if(bg==='sat'){g.strokeStyle='#000';g.lineWidth=3*d;g.strokeText(p.id,x+7*d,y+3*d);g.lineWidth=d;g.fillStyle='#fff'}g.fillText(p.id,x+7*d,y+3*d)}
+  if(editing){
+    if(sel&&sel.geometry.type==='LineString'){const c=segs(sel);g.beginPath();c.forEach((q,i)=>g[i?'lineTo':'moveTo'](...q));g.strokeStyle='#ffd400aa';g.lineWidth=9*d;g.stroke();g.lineWidth=d;
+      for(let i=0;i<c.length-1;i++){g.beginPath();g.arc((c[i][0]+c[i+1][0])/2,(c[i][1]+c[i+1][1])/2,4*d,0,7);g.fillStyle='#0008';g.fill();g.strokeStyle='#fff';g.stroke()}}
+    for(const f of site.features){const G=f.geometry;
+      if(G.type==='LineString')G.coordinates.slice(1,-1).forEach(c=>{const[x,y]=view(...c);g.beginPath();g.arc(x,y,(f===sel?5:3.5)*d,0,7);g.fillStyle='#fff';g.fill();g.strokeStyle='#000';g.stroke()});
+      if(G.type==='Point'){const[x,y]=view(...G.coordinates);g.beginPath();g.arc(x,y,9*d,0,7);g.strokeStyle=f===sel||f===roadFrom?'#ff2d9b':'#ffffff88';g.lineWidth=2*d;g.stroke();g.lineWidth=d}}}
+  if(editing&&dropT){const[x,y]=view(...dropT.geometry.coordinates);g.strokeStyle='#f0f';g.lineWidth=3*d;g.beginPath();g.arc(x,y,14*d,0,7);g.stroke();g.lineWidth=d}
+  if(editing&&hot){g.strokeStyle='#ff3b3bcc';g.lineWidth=9*d;g.lineCap='round';
+    if(hot.geometry.type==='LineString'){g.beginPath();segs(hot).forEach((q,i)=>g[i?'lineTo':'moveTo'](...q));g.stroke()}
+    else{const[x,y]=view(...hot.geometry.coordinates);g.beginPath();g.arc(x,y,12*d,0,7);g.stroke()}g.lineWidth=d}
+  if(editing&&cur&&(tool==='road'||tool==='node')){const sn=snap(cur),[sx,sy]=sn?view(...sn.ll):cur;
+    if(tool==='road'&&roadFrom){const A=view(...roadFrom.geometry.coordinates),P=curved&&ctrl?bez(A,view(...ctrl),[sx,sy],24):[A,[sx,sy]];
+      g.setLineDash([8*d,6*d]);g.strokeStyle='#ff2d9b';g.lineWidth=3*d;g.beginPath();P.forEach((q,i)=>g[i?'lineTo':'moveTo'](...q));g.stroke();g.setLineDash([]);
+      if(curved&&ctrl){const[cx,cy]=view(...ctrl);g.beginPath();g.arc(cx,cy,5*d,0,7);g.fillStyle='#ff2d9b';g.fill()}
+      let len=0;for(let i=1;i<P.length;i++)len+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);
+      const lab=Math.round(len/view.ppm)+' m'+(curved&&!ctrl?' · click to bend':''),M=P[P.length>>1];g.font=`bold ${11*d}px system-ui`;const tw=g.measureText(lab).width;
+      g.fillStyle='#17202acc';g.fillRect(M[0]-tw/2-5*d,M[1]-18*d,tw+10*d,16*d);g.fillStyle='#fff';g.fillText(lab,M[0]-tw/2,M[1]-6*d)}
+    g.beginPath();g.arc(sx,sy,(sn?11:6)*d,0,7);g.strokeStyle=sn?'#ff2d9b':'#fff';g.lineWidth=2*d;g.stroke();g.lineWidth=d}
+  const now=performance.now();
+  for(const t of Object.values(S.trucks)){const[x,y]=view(t.lon,t.lat),c=SC[t.state]||'#999',tr=trails[t.truck_id]??=[],L=tr.length;
+    if(!L||tr[L-1][0]!==t.lon||tr[L-1][1]!==t.lat){tr.push([t.lon,t.lat]);if(tr.length>40)tr.shift()}
+    g.lineCap='round';for(let i=1;i<tr.length;i++){g.beginPath();g.moveTo(...view(...tr[i-1]));g.lineTo(...view(...tr[i]));g.strokeStyle=c;g.globalAlpha=i/tr.length*.6;g.lineWidth=3*d;g.stroke()}g.globalAlpha=1;
+    if(t.state==='STOPPED_SAFE'||t.truck_id===selT){g.beginPath();g.arc(x,y,(t.truck_id===selT?12:9+3*Math.sin(now/180))*d,0,7);g.strokeStyle=t.truck_id===selT?'#ff2d9b':'#e11';g.lineWidth=2*d;g.stroke()}
+    if(night){g.shadowColor=c;g.shadowBlur=14*d}
+    g.beginPath();g.arc(x,y,6.5*d,0,7);g.fillStyle=c;g.fill();g.lineWidth=2*d;g.strokeStyle='#fff';g.stroke();g.shadowBlur=0;g.lineWidth=d;
+    g.fillStyle=night?'#fff':fg;g.font=`bold ${10*d}px system-ui`;g.fillText(t.truck_id.slice(3),x+9*d,y-7*d)}
+}
+function panel(){
+  $('trucks').innerHTML=Object.values(S.trucks).map(t=>`<tr><td>${t.truck_id}</td><td class="${t.state==='STOPPED_SAFE'?'bad':''}">${t.state}</td><td>${t.speed_kmh}</td><td>${t.payload_t}t</td><td>${t.serving_tower??'<span class=bad>none</span>'}</td></tr>`).join('');
+  $('devs').innerHTML=Object.entries(S.dev).sort().map(([id,d])=>{
+    const s=id.startsWith('GATE')?`${d.state} ${d.position_pct}%`:id.startsWith('TWR')?`${d.status} ${d.latency_ms}ms ${d.connected_trucks} trk`:`${d.status} ${d.level_pct}%`;
+    return `<tr><td>${id}</td><td class="${/fault|down|degraded|full/.test(s)?'bad':'ok'}">${s}</td></tr>`}).join('');
+  $('log').innerHTML=S.log.slice(-40).reverse().map(e=>{const d=e.data;
+    const m=e.type==='safe_stop'?`<b class=bad>safe_stop</b> ${e.source} ${d.reason}`:e.type.startsWith('fault')?`<b>${e.type}</b> ${d.target} ${d.fault_type}`:e.type==='dispatch'?`dispatch ${d.truck_id} ${d.kind} → ${d.to??'reroute'}`:e.type==='alarm'?`alarm ${e.source} ${d.alarm} ${d.active}`:`${e.source} recovered`;
+    return `<div>${e.ts.slice(11,19)} ${m}</div>`}).join('');
+  const st=selT&&S.trucks[selT];$('tinfo').hidden=!st;
+  if(st)$('tinfo').innerHTML=`<b>${st.truck_id}</b> <span class="${st.state==='STOPPED_SAFE'?'bad':''}">${st.state}</span><br>${st.speed_kmh} km/h · ${st.payload_t} t · tower ${st.serving_tower??'none'}`;
+  if(t0)$('clock').textContent=new Date(t0+T*1000).toISOString().slice(11,19)+(LIVE&&paused?' (paused)':'');$('seek').value=T;
+}
+let last=performance.now();
+function frame(now){if(!view){requestAnimationFrame(frame);return}
+  const dt=(now-last)/1000;last=now;
+  if(!LIVE&&playing&&T<tEnd){T=Math.min(tEnd,T+dt*$('spd').value);advance(T)}
+  draw();panel();requestAnimationFrame(frame)}
+$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'Pause':'Play'};
+$('seek').oninput=e=>{const v=+e.target.value;if(v<T)reset();T=v;advance(T)};
+$('zin').onclick=()=>zoom(1.5);$('zout').onclick=()=>zoom(1/1.5);$('zfit').onclick=()=>fit(true);
+addEventListener('resize',()=>fit(false));
+cv.addEventListener('wheel',e=>{e.preventDefault();const p=cpos(e);zoom(Math.exp(-e.deltaY*0.0015),p[0],p[1])},{passive:false});
+
+// ---- site editor ----
+const cpos=e=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio;return[(e.clientX-r.left)*d,(e.clientY-r.top)*d]};
+function hit([px,py],nodesOnly,skip){const r=10*devicePixelRatio;
+  for(const f of pts()){if(f===skip)continue;const[x,y]=view(...f.geometry.coordinates);if(Math.hypot(x-px,y-py)<r)return{kind:'node',f}}
+  if(!nodesOnly)for(const f of roads()){const c=segs(f);
+    for(let i=1;i<c.length-1;i++)if(Math.hypot(c[i][0]-px,c[i][1]-py)<r)return{kind:'vtx',f,i}}
+  return null}
+function nearest([px,py]){let best=null;const lim=10*devicePixelRatio;
+  for(const f of roads()){const c=segs(f);
+    for(let i=0;i<c.length-1;i++){const[ax,ay]=c[i],[bx,by]=c[i+1],dx=bx-ax,dy=by-ay,L=dx*dx+dy*dy||1;
+      const t=Math.max(0,Math.min(1,((px-ax)*dx+(py-ay)*dy)/L)),dd=Math.hypot(ax+t*dx-px,ay+t*dy-py);
+      if(dd<lim&&(!best||dd<best.dd))best={f,i,dd}}}
+  return best}
+const mid=(f,i)=>{const c=f.geometry.coordinates;return[(c[i][0]+c[i+1][0])/2,(c[i][1]+c[i+1][1])/2].map(R6)};
+function midHit([px,py]){if(!sel||sel.geometry.type!=='LineString')return null;const c=segs(sel),r=9*devicePixelRatio;
+  for(let i=0;i<c.length-1;i++)if(Math.hypot((c[i][0]+c[i+1][0])/2-px,(c[i][1]+c[i+1][1])/2-py)<r)return i;
+  return null}
+function moveTo(h,p){const ll=view.inv(...p).map(R6);
+  if(h.kind==='vtx'){h.f.geometry.coordinates[h.i]=ll;return}
+  h.f.geometry.coordinates=ll;const id=h.f.properties.id;
+  for(const f of roads()){const c=f.geometry.coordinates;if(f.properties.from===id)c[0]=ll;if(f.properties.to===id)c[c.length-1]=ll}}
+// ids continue each series from its highest number: ramps are R1, R2, ... (as drawn); others PF-01, DMP-01, ...; roads E01, E02, ...
+const newId=(prefix,pad=2)=>{let max=0;for(const f of site.features){const m=String(f.properties.id).match(new RegExp('^'+prefix+'(\\d+)$'));if(m)max=Math.max(max,+m[1])}return `${prefix}${String(max+1).padStart(pad,'0')}`};
+const idPrefix=t=>t==='ramp'?'R':PREFIX[t]+'-',nodeId=t=>newId(idPrefix(t),t==='ramp'?0:2);
+const msg=t=>$('emsg').textContent=t;
+// ---- undo / redo: whole-site snapshots (the site is small) ----
+function hist(){if($('eundo')){$('eundo').disabled=!undo.length;$('eredo').disabled=!redo.length}}
+function pushUndo(before){undo.push(before);if(undo.length>100)undo.shift();redo.length=0;hist()}
+function act(fn){ // run an edit; record one undo step if it changed anything (nested calls count once)
+  if(depth){fn();return}
+  depth++;const before=JSON.stringify(site);try{fn()}finally{depth--}
+  if(JSON.stringify(site)!==before)pushUndo(before)}
+function restore(json){const id=sel&&sel.properties.id;site=JSON.parse(json);sel=site.features.find(f=>f.properties.id===id)||null;
+  roadFrom=null;dropT=null;drag=null;gesture=null;setTool(null);renderProps();hist()}
+function doUndo(){if(!undo.length)return msg('Nothing to undo.');redo.push(JSON.stringify(site));restore(undo.pop());msg(`Undone. ${undo.length} earlier step(s) left.`)}
+function doRedo(){if(!redo.length)return msg('Nothing to redo.');undo.push(JSON.stringify(site));restore(redo.pop());msg(`Redone. ${redo.length} step(s) left to redo.`)}
+function select(f){sel=f;renderProps();msg(f?`Selected ${f.properties.id}.`:'')}
+const RT=[{n:'Haul road',speed:30},{n:'Service track',speed:20,single_lane:true},{n:'One-way haul',speed:30,one_way:true},{n:'Slow zone',speed:15}];
+const bez=(a,c,b,n)=>Array.from({length:n+1},(_,i)=>{const t=i/n,u=1-t;return[u*u*a[0]+2*u*t*c[0]+t*t*b[0],u*u*a[1]+2*u*t*c[1]+t*t*b[1]]});
+function endChain(){ctrl=null;if(roadFrom&&!attached(roadFrom).length&&roadFrom.properties.type==='junction')site.features=site.features.filter(f=>f!==roadFrom);roadFrom=null}
+function syncTb(){document.querySelectorAll('#tb [data-tool]').forEach(b=>b.classList.toggle('on',b.dataset.tool===(tool||'select')));
+  $('ebtn').classList.toggle('on',editing);$('placefly').hidden=!(editing&&tool==='node');$('roadfly').hidden=!(editing&&tool==='road');
+  document.querySelectorAll('#placefly button').forEach(b=>b.classList.toggle('on',b.dataset.t===$('ntype').value));
+  document.querySelectorAll('#roadfly button').forEach(b=>b.classList.toggle('on',b.dataset.curve!==undefined?curved:+b.dataset.i===roadType));
+  $('emsg').classList.toggle('fl',$('placefly').hidden&&$('roadfly').hidden)}
+function setTool(t){endChain();tool=t;hot=null;cv.style.cursor=t==='bulldoze'?'not-allowed':t?'crosshair':'';
+  if(t==='node')msg(`Click the map to place a ${$('ntype').value}.`);
+  if(t==='road')msg('Click to start a road, click again to extend it. Right-click or Esc to finish.');
+  if(t==='bulldoze')msg('Click a node, point or road to remove it.');
+  syncTb()}
+function snap(p){const h=hit(p,true);if(h)return{ll:h.f.geometry.coordinates,node:h.f};
+  const n=nearest(p);if(!n)return null;const c=segs(n.f),[ax,ay]=c[n.i],[bx,by]=c[n.i+1],dx=bx-ax,dy=by-ay,t=Math.max(0,Math.min(1,((p[0]-ax)*dx+(p[1]-ay)*dy)/(dx*dx+dy*dy||1)));
+  return{ll:view.inv(ax+t*dx,ay+t*dy).map(R6),road:n.f,i:n.i}}
+function snapNode(sn,p){
+  if(sn?.node)return sn.node;
+  if(sn?.road){sn.road.geometry.coordinates.splice(sn.i+1,0,sn.ll);convertVertex(sn.road,sn.i+1,'junction');return sel}
+  return newNode('junction',view.inv(...p).map(R6))}
+function chainRoad(a,b,c){if(a===b)return;
+  if(roads().some(r=>[a.properties.id,b.properties.id].every(i=>[r.properties.from,r.properties.to].includes(i))))return msg('Those nodes are already connected.');
+  const rt=RT[roadType],f={type:'Feature',properties:{id:newId('E'),from:a.properties.id,to:b.properties.id,length_m:1,speed_limit_kmh:rt.speed,grade_pct:0,one_way:!!rt.one_way,...(rt.single_lane?{single_lane:true}:{})},
+    geometry:{type:'LineString',coordinates:c?bez(a.geometry.coordinates,c,b.geometry.coordinates,Math.max(6,Math.min(40,Math.round(Math.hypot(...view(...a.geometry.coordinates).map((v,i)=>v-view(...b.geometry.coordinates)[i]))/view.ppm/25)))).map(q=>q.map(R6)):[a.geometry.coordinates.slice(),b.geometry.coordinates.slice()]}};
+  site.features.push(f);select(f);msg(`${f.properties.id}: ${a.properties.id} to ${b.properties.id} (${rt.n}). Keep clicking to extend; right-click to finish.`)}
+function placeNode(p){const type=$('ntype').value,ll=view.inv(...p).map(R6);
+  const props={id:nodeId(type),type};if(type==='pit_face')props.material='ore';
+  const f={type:'Feature',properties:props,geometry:{type:'Point',coordinates:ll}};site.features.push(f);select(f)}
+function addRoad(a,b){
+  if(a===b)return msg('Pick a different second node.');
+  if(roads().some(r=>[a.properties.id,b.properties.id].every(i=>[r.properties.from,r.properties.to].includes(i))))return msg('Those nodes are already connected.');
+  const f={type:'Feature',properties:{id:newId('E'),from:a.properties.id,to:b.properties.id,length_m:1,speed_limit_kmh:30,grade_pct:0,one_way:false},
+    geometry:{type:'LineString',coordinates:[a.geometry.coordinates,b.geometry.coordinates]}};
+  site.features.push(f);setTool(null);select(f)}
+function deleteSel(){if(!sel||!editing)return;const id=sel.properties.id,isNode=sel.geometry.type==='Point';
+  site.features=site.features.filter(f=>f!==sel&&!(isNode&&f.geometry.type==='LineString'&&(f.properties.from===id||f.properties.to===id)));
+  select(null);msg(`Deleted ${id}${isNode?' and its roads':''}. Save to apply.`)}
+function renderProps(){
+  const box=$('props');if(!sel||!editing){box.innerHTML='';return}
+  const p=sel.properties,node=sel.geometry.type==='Point',inp=(k,t,extra='')=>`<label>${extra||k} <input data-k="${k}" data-t="${t}" ${t==='bool'?`type=checkbox ${p[k]?'checked':''}`:t==='num'?`type=number step=any value="${p[k]??''}"`:`value="${p[k]??''}"`}></label>`;
+  box.innerHTML=`<h2>${p.id} ${node?'node':'road '+p.from+' to '+p.to}</h2>`+(node
+    ?`<label>type <select data-k="type" data-t="str">${Object.keys(PREFIX).map(t=>`<option ${t===p.type?'selected':''}>${t}</option>`).join('')}</select></label>`+inp('name','str')+
+      (p.type==='pit_face'?`<label>material <select data-k="material" data-t="str"><option ${p.material==='ore'?'selected':''}>ore</option><option ${p.material==='waste'?'selected':''}>waste</option></select></label>`:'')+
+      (p.type==='tower'?inp('range_m','num','range (m)'):'')
+    :inp('speed_limit_kmh','num','speed km/h')+inp('grade_pct','num','grade %')+inp('one_way','bool','one way')+inp('single_lane','bool','single lane')+inp('gate_id','str','gate id (e.g. GATE-03)'));
+  box.querySelectorAll('[data-k]').forEach(el=>el.onchange=()=>act(()=>{const k=el.dataset.k,t=el.dataset.t;
+    const v=t==='bool'?el.checked:t==='num'?(el.value===''?undefined:+el.value):(el.value||undefined);
+    if(v===undefined||v===false&&t==='bool'&&k!=='one_way')delete p[k];else p[k]=v;
+    if(k==='type')renderProps()}))}
+cv.addEventListener('mousedown',e=>{if(e.button!==0)return;$('ctx').hidden=true;if(editing)gesture=JSON.stringify(site);const p=cpos(e);
+  if(editing&&tool==='node')return placeNode(p);
+  if(editing&&tool==='road'&&curved&&roadFrom&&!ctrl){ctrl=view.inv(...p).map(R6);return msg('Now click the end point (it snaps to nodes and roads).')}
+  if(editing&&tool==='road'){const sn=snap(p);if(sn?.node?.properties.type==='tower')return msg('Towers carry no roads.');
+    const n=snapNode(sn,p);if(roadFrom)chainRoad(roadFrom,n,ctrl);ctrl=null;roadFrom=n;return}
+  if(editing&&tool==='bulldoze'){const h=hit(p);if(h&&h.kind==='node'){select(h.f);return deleteSel()}
+    if(h){h.f.geometry.coordinates.splice(h.i,1);return}const n=nearest(p);if(n){select(n.f);deleteSel()}return}
+  if(!tool){const t=Object.values(S.trucks).find(t=>{const[x,y]=view(t.lon,t.lat);return Math.hypot(x-p[0],y-p[1])<12*devicePixelRatio});
+    if(t){selT=t.truck_id;return}selT=null}
+  if(editing){let h=hit(p);
+    if(!h){const m=midHit(p);if(m!==null){sel.geometry.coordinates.splice(m+1,0,mid(sel,m));h={kind:'vtx',f:sel,i:m+1}}}
+    if(h){if(e.shiftKey&&h.kind==='vtx'){h.f.geometry.coordinates.splice(h.i,1);return}
+      if(sel!==h.f)select(h.f);drag=h;return}
+    const n=nearest(p);select(n?n.f:null)}
+  pan={px:p[0],py:p[1],x:V.x,y:V.y}});
+cv.addEventListener('mouseleave',()=>{cur=null;hot=null});
+addEventListener('mousemove',e=>{const p=cpos(e);if(e.target===cv){cur=p;hot=editing&&tool==='bulldoze'?(hit(p)?.f||nearest(p)?.f||null):null}
+  if(drag){moveTo(drag,p);dropT=drag.kind==='node'?(hit(p,true,drag.f)?.f||null):null}
+  else if(pan){V.x=pan.x-(p[0]-pan.px)/V.sc;V.y=pan.y+(p[1]-pan.py)/V.sc;layout()}});
+addEventListener('mouseup',()=>{if(drag&&drag.kind==='node'&&dropT)mergeNodes(drag.f,dropT);
+  if(gesture!==null){if(JSON.stringify(site)!==gesture)pushUndo(gesture);gesture=null}
+  dropT=null;drag=null;pan=null});
+cv.addEventListener('dblclick',e=>{if(!editing)return;const p=cpos(e),n=nearest(p);
+  if(n)act(()=>{n.f.geometry.coordinates.splice(n.i+1,0,view.inv(...p).map(R6));select(n.f)})});
+addEventListener('keydown',e=>{if(e.key==='Escape'){setTool(null);msg('');$('ctx').hidden=true}
+  if(editing&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){const T={v:null,r:'road',p:'node',b:'bulldoze'},k=e.key.toLowerCase();if(k in T)setTool(T[k])}
+  if((e.key==='Delete'||e.key==='Backspace')&&editing&&!/INPUT|SELECT/.test(document.activeElement.tagName))act(deleteSel);
+  if((e.metaKey||e.ctrlKey)&&!e.altKey&&editing&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){
+    const k=e.key.toLowerCase();if(k==='z'){e.preventDefault();e.shiftKey?doRedo():doUndo()}else if(k==='y'){e.preventDefault();doRedo()}}});
+
+// ---- right-click menu, point-to-component conversion, disconnect and connect ----
+const TYPES=Object.keys(PREFIX),ROADTYPES=TYPES.filter(t=>t!=='tower');
+const attached=n=>roads().filter(r=>r.properties.from===n.properties.id||r.properties.to===n.properties.id);
+function showMenu(e,head,items){const m=$('ctx');m.innerHTML=`<div class="mh">${head}</div>`;
+  for(const[label,fn]of items){const b=document.createElement('button');b.textContent=label;b.onclick=()=>{m.hidden=true;act(fn)};m.appendChild(b)}
+  m.hidden=false;m.style.left=Math.min(e.clientX,innerWidth-m.offsetWidth-4)+'px';m.style.top=Math.min(e.clientY,innerHeight-m.offsetHeight-4)+'px'}
+function newNode(type,ll){const props={id:nodeId(type),type};if(type==='pit_face')props.material='ore';
+  const f={type:'Feature',properties:props,geometry:{type:'Point',coordinates:ll}};site.features.push(f);return f}
+function convertVertex(road,i,type){ // split the road at this point and put a component there
+  const c=road.geometry.coordinates,node=newNode(type,c[i].slice());
+  const second={type:'Feature',properties:{...road.properties,id:newId('E'),from:node.properties.id},
+    geometry:{type:'LineString',coordinates:c.slice(i)}};delete second.properties.gate_id;
+  road.properties.to=node.properties.id;road.geometry.coordinates=c.slice(0,i+1);site.features.push(second);
+  select(node);msg(`Point is now ${type} ${node.properties.id}; ${road.properties.id} was split into ${road.properties.id} and ${second.properties.id}.`)}
+function changeType(node,type){
+  const old=node.properties.id,auto=new RegExp('^'+idPrefix(node.properties.type)+'\\d+$').test(old); // auto-style ids follow the type
+  node.properties.type=type;if(type==='pit_face'&&!node.properties.material)node.properties.material='ore';
+  if(type!=='pit_face')delete node.properties.material;if(type!=='tower')delete node.properties.range_m;
+  if(auto){const nid=nodeId(type);node.properties.id=nid;for(const r of roads()){if(r.properties.from===old)r.properties.from=nid;if(r.properties.to===old)r.properties.to=nid}}
+  renderProps();msg(`${old} is now ${type}${auto?' '+node.properties.id:''}.`)}
+function detach(node,road){ // give this road its own end node, nudged 16 px away so it can be grabbed
+  const id=node.properties.id,c=road.geometry.coordinates,start=road.properties.from===id,idx=start?0:c.length-1,nb=c[start?1:c.length-2];
+  const a=view(...c[idx]),b=view(...nb),d=Math.hypot(b[0]-a[0],b[1]-a[1])||1,k=Math.min(16*devicePixelRatio/d,0.9);
+  const ll=view.inv(a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k).map(R6),end=newNode('junction',ll);
+  c[idx]=ll;road.properties[start?'from':'to']=end.properties.id;return end}
+function nodeToPoint(n){ // inverse of convertVertex: fold a two-road node back into one road
+  const id=n.properties.id,rs=attached(n);
+  if(rs.length<2)return msg(`${id} is the end of a road, so it has to stay a node (use Change type to make it a junction).`);
+  if(rs.length>2)return msg(`${id} joins ${rs.length} roads. Disconnect or delete roads until it has two, then convert it.`);
+  let[a,b]=rs;const into=r=>r.properties.to===id,outof=r=>r.properties.from===id;
+  if(a.properties.one_way||b.properties.one_way){
+    if(!(into(a)&&outof(b))){if(into(b)&&outof(a))[a,b]=[b,a];else return msg('The one-way roads at this node point against each other, so they cannot be merged.')}}
+  const left=a.geometry.coordinates.slice(),right=b.geometry.coordinates.slice();
+  if(!into(a))left.reverse();if(!outof(b))right.reverse();
+  const from=into(a)?a.properties.from:a.properties.to,to=outof(b)?b.properties.to:b.properties.from;
+  if(from===to)return msg('Merging would turn the road into a loop back to the same node.');
+  const key=[from,to].sort().join('|');
+  if(roads().some(r=>r!==a&&r!==b&&[r.properties.from,r.properties.to].sort().join('|')===key))return msg(`${from} and ${to} are already connected by another road.`);
+  const pa=a.properties,pb=b.properties;
+  pa.from=from;pa.to=to;a.geometry.coordinates=left.concat(right.slice(1));
+  pa.speed_limit_kmh=Math.min(pa.speed_limit_kmh,pb.speed_limit_kmh);
+  if(!pa.gate_id&&pb.gate_id)pa.gate_id=pb.gate_id;
+  if(pa.one_way||pb.one_way)pa.one_way=true;
+  if(pa.single_lane||pb.single_lane)pa.single_lane=true;
+  site.features=site.features.filter(f=>f!==n&&f!==b);select(a);
+  msg(`${id} is now a point on ${pa.id}; ${pb.id} was merged into it.`)}
+function mergeNodes(dragged,target){ // runs on release only, never while passing over a node
+  const tp=[dragged.properties.type,target.properties.type];
+  if(tp.includes('tower'))return msg('Towers carry no roads, so they cannot be joined to a road.');
+  const dj=tp[0]==='junction',tj=tp[1]==='junction';
+  if(!dj&&!tj)return msg(`Both are components (${tp[0]}, ${tp[1]}). Convert one to a junction or delete it first.`);
+  const keep=dj?target:dragged,drop=dj?dragged:target,kid=keep.properties.id,did=drop.properties.id;
+  keep.geometry.coordinates=target.geometry.coordinates.slice();
+  for(const r of roads()){const c=r.geometry.coordinates,p=r.properties;
+    if(p.from===did){p.from=kid;c[0]=keep.geometry.coordinates.slice()}
+    if(p.to===did){p.to=kid;c[c.length-1]=keep.geometry.coordinates.slice()}}
+  site.features=site.features.filter(f=>f!==drop);
+  let removed=0;const seen=new Set();
+  site.features=site.features.filter(f=>{if(f.geometry.type!=='LineString')return true;const p=f.properties,key=[p.from,p.to].sort().join('|');
+    if(p.from===p.to||seen.has(key)){removed++;return false}seen.add(key);return true});
+  select(keep);msg(`Joined ${did} into ${kid}.`+(removed?` Removed ${removed} duplicate or looping road(s).`:''))}
+cv.addEventListener('contextmenu',e=>{if(!editing)return;e.preventDefault();if(tool){setTool(null);return}const p=cpos(e),h=hit(p);
+  if(h&&h.kind==='node'){const n=h.f,id=n.properties.id,rs=attached(n),items=[];select(n);
+    for(const t of(rs.length?ROADTYPES:TYPES))if(t!==n.properties.type)items.push([`Change type to ${t}`,()=>changeType(n,t)]);
+    if(rs.length>1){for(const r of rs)items.push([`Disconnect ${r.properties.id} (${r.properties.from===id?'to '+r.properties.to:'from '+r.properties.from})`,()=>{detach(n,r);msg(`${r.properties.id} disconnected from ${id}. Drag its new end onto a node to reconnect.`)}]);
+      items.push(['Disconnect all roads',()=>{rs.slice(1).forEach(r=>detach(n,r));msg(`All roads except ${rs[0].properties.id} disconnected from ${id}.`)}])}
+    items.push(['Convert to road point',()=>nodeToPoint(n)]);
+    items.push(['Delete node',()=>{select(n);deleteSel()}]);return showMenu(e,`${id} (${n.properties.type})`,items)}
+  if(h&&h.kind==='vtx'){select(h.f);return showMenu(e,`Point on ${h.f.properties.id}`,[...ROADTYPES.map(t=>[`Convert to ${t}`,()=>convertVertex(h.f,h.i,t)]),['Delete point',()=>{h.f.geometry.coordinates.splice(h.i,1)}]])}
+  const nr=nearest(p);
+  if(nr){select(nr.f);return showMenu(e,`Road ${nr.f.properties.id}`,[['Add point here',()=>{nr.f.geometry.coordinates.splice(nr.i+1,0,view.inv(...p).map(R6))}],['Delete road',()=>{select(nr.f);deleteSel()}]])}
+  showMenu(e,'Place here',TYPES.map(t=>[`Place ${t}`,()=>{const f=newNode(t,view.inv(...p).map(R6));select(f)}]))});
+async function reloadSite(){site=await(await fetch(siteUrl())).json();sel=null;renderProps()}
+function setupEdit(info){
+  $('editbar').hidden=false;$('tb').hidden=false;$('ntrucks').value=info.trucks;
+  $('ntype').innerHTML=Object.keys(PREFIX).map(t=>`<option>${t}</option>`).join('');
+  const show=()=>{['esave','erev','etools','eundo','eredo'].forEach(i=>$(i).hidden=!editing);$('ebtn').querySelector('span').textContent=editing?'Done':'Edit site';$('ehint').hidden=!editing;setTool(null);if(!editing)select(null);msg(editing?'Click a node or road to select it.':'')};
+  $('ebtn').onclick=()=>{editing=!editing;show()};
+  document.querySelectorAll('#tb [data-tool]').forEach(b=>b.onclick=()=>setTool(b.dataset.tool==='select'?null:b.dataset.tool));
+  $('placefly').innerHTML=TYPES.map(t=>`<button data-t="${t}"><i style="background:${COL[t]}"></i>${t.replace('_',' ')}</button>`).join('');
+  $('placefly').onclick=e=>{const t=e.target.closest('button')?.dataset.t;if(t){$('ntype').value=t;setTool('node')}};
+  $('roadfly').innerHTML=RT.map((r,i)=>`<button data-i="${i}">${r.n} · ${r.speed} km/h</button>`).join('')+'<button data-curve>Curved (start, bend, end)</button>';
+  $('roadfly').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.curve!==undefined){curved=!curved;ctrl=null}else roadType=+b.dataset.i;syncTb()};
+  $('eundo').onclick=doUndo;$('eredo').onclick=doRedo;hist();
+  $('eadd').onclick=()=>{if(!sel||sel.geometry.type!=='LineString')return msg('Select a road first.');act(()=>{const c=sel.geometry.coordinates,out=[c[0]];
+    for(let i=1;i<c.length;i++)out.push(mid(sel,i-1),c[i]);sel.geometry.coordinates=out;msg(`${sel.properties.id} now has ${out.length} points.`)})};
+  $('erev').onclick=async()=>{await reloadSite();undo=[];redo=[];hist();msg('Reverted to the saved site. Undo history cleared.')};
+  $('esave').onclick=async()=>{const r=await post('/api/graph',site),j=await r.json();
+    if(r.ok){const id=sel?.properties.id;await reloadSite();sel=site.features.find(f=>f.properties.id===id)||null;renderProps();msg('Saved. Simulation restarted.')}else msg('Not saved: '+j.error)};
+  $('ntapply').onclick=async()=>{const r=await post('/api/settings',{trucks:+$('ntrucks').value}),j=await r.json();msg(r.ok?'Fleet size applied; simulation restarted.':j.error)};
+  $('gogo').onclick=()=>{const m=$('goto').value.match(/(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)/);if(!m)return msg('Enter lat, lon, e.g. -31.95, 115.86');
+    const lat=+m[1],lon=+m[2];K=Math.cos(lat*Math.PI/180);V.x=lon*K;V.y=lat;V.sc=Math.max(V.sc0/4,0.5*devicePixelRatio*111320);layout()}}
+async function poll(){
+  try{const r=await(await fetch(`/api/events?since=${since}`)).json();
+    if(epoch!==undefined&&r.epoch!==epoch){epoch=r.epoch;reset();t0=0;since=0;buildTriggers(await(await fetch('/api/info')).json());return setTimeout(poll,0)}
+    epoch=r.epoch;paused=r.paused;$('play').textContent=paused?'Resume':'Pause';
+    if(!t0&&r.events.length)t0=Date.parse(r.events[0].ts);
+    r.events.forEach(apply);if(r.events.length)T=sec(r.events.at(-1));since=r.next}catch{}
+  setTimeout(poll,250)}
+const DEF={latency_spike:['ms',800],packet_loss:['%',50]};
+function buildTriggers(info){
+  const ft=$('ftype'),keep=ft.value;ft.innerHTML=Object.keys(info.faults).map(t=>`<option>${t}</option>`).join('');if(info.faults[keep])ft.value=keep;
+  const sync=()=>{$('ftarget').innerHTML=info.faults[ft.value].map(t=>`<option>${t}</option>`).join('');
+    const d=DEF[ft.value];$('fvl').hidden=!d;if(d){$('funit').textContent=d[0];$('fval').value=d[1]}};
+  ft.onchange=sync;sync();TRANGE=info.tower_range_m}
+function setupLive(info){
+  document.querySelectorAll('#spd,#spdx,#seek').forEach(e=>e.hidden=true);$('trigger').hidden=false;
+  $('play').onclick=()=>post('/api/pause',{paused:!paused});
+  buildTriggers(info);
+  $('fgo').onclick=async()=>{const t=$('ftype').value,b={type:t,target:$('ftarget').value,duration:+$('fdur').value};
+    if(t==='latency_spike')b.value_ms=+$('fval').value;if(t==='packet_loss')b.value_pct=+$('fval').value;
+    const r=await post('/api/fault',b),j=await r.json();$('fmsg').textContent=r.ok?`Injected ${j.fault_id} at ${j.at}s sim time`:j.error}}
+(async()=>{
+  let info=null;try{const r=await fetch('/api/info');if(r.ok)info=await r.json()}catch{}
+  LIVE=!!info;site=await(await fetch(siteUrl())).json();
+  if(imgFeature()){$('bg').querySelector('option[value=img]').hidden=false;$('bg').value='img'}
+  if(info){setupLive(info);setupEdit(info);reset();fit(true);poll()}
+  else{const txt=await(await fetch(EVENTS)).text();
+    ev=txt.trim().split('\n').map(JSON.parse);t0=Date.parse(ev[0].ts);tEnd=sec(ev.at(-1));$('seek').max=tEnd;reset();fit(true)}
+  requestAnimationFrame(frame)
+})().catch(e=>document.body.insertAdjacentHTML('afterbegin',`<p class=bad>Could not load data: ${e}. Run a scenario first and serve from the project root.</p>`));
+</script></body></html>

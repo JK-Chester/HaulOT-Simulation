@@ -1,0 +1,22 @@
+# Comms and gate faults on the fictional site. Times are tuned to the baseline truck positions.
+seed: 42
+duration_s: 3600
+speed: 0
+trucks: 4
+site: fictional_site.geojson
+tower_range_m: 800  # each tower's coverage radius; the pit floor and the plant are each covered by one tower only
+output: out/events_tower_failure.jsonl
+faults:
+  - at: 500            # pit floor tower slows down: trucks leaving the face safe-stop for a minute
+    type: latency_spike
+    target: TWR-01
+    value_ms: 800
+    duration: 90
+  - at: 1800           # plant tower fails: trucks arriving at the plant lose their heartbeat, then recover
+    type: tower_down
+    target: TWR-04
+    duration: 300
+  - at: 1950           # crusher approach gate sticks closed with no alternative route
+    type: gate_stuck_closed
+    target: GATE-01
+    duration: 400

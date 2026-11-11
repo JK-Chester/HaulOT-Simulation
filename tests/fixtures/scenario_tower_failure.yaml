@@ -1,0 +1,21 @@
+# TWR-02 (pit east tower) fails: trucks only it covers lose their heartbeat and safe-stop.
+seed: 42
+duration_s: 1800
+speed: 0
+trucks: 4
+site: site.geojson
+output: out/events_tower_failure.jsonl
+faults:
+  - at: 1000
+    type: tower_down
+    target: TWR-02
+    duration: 120
+  - at: 600
+    type: latency_spike
+    target: TWR-01
+    value_ms: 800
+    duration: 60
+  - at: 1150
+    type: gate_stuck_closed
+    target: GATE-01
+    duration: 200

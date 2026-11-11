@@ -1,0 +1,1882 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "basemap_image",
+    "src": "fictional_site.png"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -0.0440928,
+       -0.0339859
+      ],
+      [
+       0.0493312,
+       -0.0339859
+      ],
+      [
+       0.0493312,
+       0.0306921
+      ],
+      [
+       -0.0440928,
+       0.0306921
+      ],
+      [
+       -0.0440928,
+       -0.0339859
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "J-RIM",
+    "type": "junction"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     0.0054892,
+     0.0060621
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "J-FLOOR",
+    "type": "junction"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.0079348,
+     0.0051261
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "PF-A",
+    "type": "pit_face",
+    "material": "ore",
+    "name": "Pit floor face A"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.0096428,
+     0.0059341
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "PF-B",
+    "type": "pit_face",
+    "material": "waste",
+    "name": "Pit floor face B"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.0066788,
+     0.0037781
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "DMP-01",
+    "type": "dump",
+    "name": "East waste dump"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     0.0180712,
+     0.0143441
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "J-ROM",
+    "type": "junction"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     0.0196872,
+     -0.0142219
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "CRUSHER-01",
+    "type": "crusher",
+    "name": "Primary crusher bin"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     0.0250772,
+     -0.0142219
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "J-NE",
+    "type": "junction"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     0.0304672,
+     -0.0142219
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "J-SE",
+    "type": "junction"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     0.0304672,
+     -0.0214099
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "J-SW",
+    "type": "junction"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     0.0196872,
+     -0.0214099
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "WS-01",
+    "type": "workshop",
+    "name": "Workshop"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     0.0263352,
+     -0.0264399
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "GP-01",
+    "type": "gate_point",
+    "name": "Main gate"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     0.0457392,
+     -0.0160199
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "TWR-01",
+    "type": "tower",
+    "name": "Pit floor tower"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.0079348,
+     0.0051261
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "TWR-02",
+    "type": "tower",
+    "name": "Pit east tower"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     0.0044172,
+     0.0019461
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "TWR-03",
+    "type": "tower",
+    "name": "Haul road tower"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     0.0133992,
+     -0.0052399
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "TWR-04",
+    "type": "tower",
+    "name": "Plant tower"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     0.0250772,
+     -0.0169179
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "TWR-05",
+    "type": "tower",
+    "name": "Dump road tower"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     0.0133992,
+     0.0100321
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "TWR-06",
+    "type": "tower",
+    "name": "Dump tower"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     0.0196872,
+     0.0154221
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R1",
+    "type": "ramp"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.0048248,
+     0.0031061
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R2",
+    "type": "ramp"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.0065588,
+     7.81e-05
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R3",
+    "type": "ramp"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.0097868,
+     -0.0022339
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R4",
+    "type": "ramp"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.0136808,
+     -0.0029759
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R5",
+    "type": "ramp"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.0182108,
+     -0.0025979
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R6",
+    "type": "ramp"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.0204548,
+     0.0001421
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R7",
+    "type": "ramp"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.0186808,
+     0.0030341
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R8",
+    "type": "ramp"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.0171728,
+     0.0074021
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R9",
+    "type": "ramp"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.0147568,
+     0.0097281
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R10",
+    "type": "ramp"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.0113408,
+     0.0119361
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R11",
+    "type": "ramp"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.0072108,
+     0.0127221
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R12",
+    "type": "ramp"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.0031308,
+     0.0131361
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R13",
+    "type": "ramp"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     0.0006072,
+     0.0121021
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R14",
+    "type": "ramp"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     0.0027252,
+     0.0087441
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "J-01",
+    "type": "junction"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     0.0111532,
+     -0.0004559
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "J-02",
+    "type": "junction"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     0.0155332,
+     -0.0076099
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "J-03",
+    "type": "junction"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     0.0108172,
+     0.0108181
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E01",
+    "from": "J-FLOOR",
+    "to": "PF-A",
+    "speed_limit_kmh": 25,
+    "grade_pct": 0,
+    "one_way": false,
+    "length_m": 210
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -0.0079348,
+      0.0051261
+     ],
+     [
+      -0.0085748,
+      0.0054281
+     ],
+     [
+      -0.0093228,
+      0.0057821
+     ],
+     [
+      -0.0096428,
+      0.0059341
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E02",
+    "from": "J-FLOOR",
+    "to": "PF-B",
+    "speed_limit_kmh": 25,
+    "grade_pct": 0,
+    "one_way": false,
+    "length_m": 205
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -0.0079348,
+      0.0051261
+     ],
+     [
+      -0.0074648,
+      0.0046201
+     ],
+     [
+      -0.0069148,
+      0.0040301
+     ],
+     [
+      -0.0066788,
+      0.0037781
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E03",
+    "from": "J-FLOOR",
+    "to": "R1",
+    "speed_limit_kmh": 25,
+    "grade_pct": 8,
+    "one_way": false,
+    "length_m": 429
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -0.0079348,
+      0.0051261
+     ],
+     [
+      -0.0073268,
+      0.0050061
+     ],
+     [
+      -0.0068028,
+      0.0046421
+     ],
+     [
+      -0.0062128,
+      0.0043801
+     ],
+     [
+      -0.0056228,
+      0.0041021
+     ],
+     [
+      -0.0051268,
+      0.0036801
+     ],
+     [
+      -0.0048248,
+      0.0031061
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E04",
+    "from": "R1",
+    "to": "R2",
+    "speed_limit_kmh": 25,
+    "grade_pct": 8,
+    "one_way": false,
+    "length_m": 433
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -0.0048248,
+      0.0031061
+     ],
+     [
+      -0.0046928,
+      0.0024921
+     ],
+     [
+      -0.0047288,
+      0.0018421
+     ],
+     [
+      -0.0049888,
+      0.0012641
+     ],
+     [
+      -0.0054448,
+      0.0007801
+     ],
+     [
+      -0.0059868,
+      0.0004061
+     ],
+     [
+      -0.0065588,
+      7.81e-05
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E05",
+    "from": "R2",
+    "to": "R3",
+    "speed_limit_kmh": 25,
+    "grade_pct": 8,
+    "one_way": false,
+    "length_m": 443
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -0.0065588,
+      7.81e-05
+     ],
+     [
+      -0.0071068,
+      -0.0002439
+     ],
+     [
+      -0.0076648,
+      -0.0006379
+     ],
+     [
+      -0.0081728,
+      -0.0010639
+     ],
+     [
+      -0.0086728,
+      -0.0014899
+     ],
+     [
+      -0.0092308,
+      -0.0019099
+     ],
+     [
+      -0.0097868,
+      -0.0022339
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E06",
+    "from": "R3",
+    "to": "R4",
+    "speed_limit_kmh": 25,
+    "grade_pct": 8,
+    "one_way": false,
+    "length_m": 443
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -0.0097868,
+      -0.0022339
+     ],
+     [
+      -0.0103748,
+      -0.0024759
+     ],
+     [
+      -0.0110368,
+      -0.0026419
+     ],
+     [
+      -0.0116948,
+      -0.0027319
+     ],
+     [
+      -0.0123528,
+      -0.0027999
+     ],
+     [
+      -0.0130308,
+      -0.0028819
+     ],
+     [
+      -0.0136808,
+      -0.0029759
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E07",
+    "from": "R4",
+    "to": "R5",
+    "speed_limit_kmh": 25,
+    "grade_pct": 8,
+    "one_way": false,
+    "length_m": 514
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -0.0136808,
+      -0.0029759
+     ],
+     [
+      -0.0143688,
+      -0.0030779
+     ],
+     [
+      -0.0150068,
+      -0.0031479
+     ],
+     [
+      -0.0156488,
+      -0.0031779
+     ],
+     [
+      -0.0163468,
+      -0.0031379
+     ],
+     [
+      -0.0170028,
+      -0.0030199
+     ],
+     [
+      -0.0176168,
+      -0.0028319
+     ],
+     [
+      -0.0182108,
+      -0.0025979
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E08",
+    "from": "R5",
+    "to": "R6",
+    "speed_limit_kmh": 25,
+    "grade_pct": 8,
+    "one_way": false,
+    "length_m": 442
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -0.0182108,
+      -0.0025979
+     ],
+     [
+      -0.0188008,
+      -0.0023299
+     ],
+     [
+      -0.0193888,
+      -0.0020239
+     ],
+     [
+      -0.0199308,
+      -0.0016579
+     ],
+     [
+      -0.0203848,
+      -0.0011459
+     ],
+     [
+      -0.0205668,
+      -0.0005099
+     ],
+     [
+      -0.0204548,
+      0.0001421
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E09",
+    "from": "R6",
+    "to": "R7",
+    "speed_limit_kmh": 25,
+    "grade_pct": 8,
+    "one_way": false,
+    "length_m": 378
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -0.0204548,
+      0.0001421
+     ],
+     [
+      -0.0201688,
+      0.0007481
+     ],
+     [
+      -0.0197808,
+      0.0013461
+     ],
+     [
+      -0.0193748,
+      0.0019141
+     ],
+     [
+      -0.0190068,
+      0.0024521
+     ],
+     [
+      -0.0186808,
+      0.0030341
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E10",
+    "from": "R7",
+    "to": "R8",
+    "speed_limit_kmh": 25,
+    "grade_pct": 8,
+    "one_way": false,
+    "length_m": 519
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -0.0186808,
+      0.0030341
+     ],
+     [
+      -0.0184408,
+      0.0036841
+     ],
+     [
+      -0.0183048,
+      0.0043021
+     ],
+     [
+      -0.0181908,
+      0.0049681
+     ],
+     [
+      -0.0180528,
+      0.0056001
+     ],
+     [
+      -0.0178328,
+      0.0062561
+     ],
+     [
+      -0.0175488,
+      0.0068341
+     ],
+     [
+      -0.0171728,
+      0.0074021
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E11",
+    "from": "R8",
+    "to": "R9",
+    "speed_limit_kmh": 25,
+    "grade_pct": 8,
+    "one_way": false,
+    "length_m": 374
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -0.0171728,
+      0.0074021
+     ],
+     [
+      -0.0167168,
+      0.0079521
+     ],
+     [
+      -0.0162748,
+      0.0084061
+     ],
+     [
+      -0.0157948,
+      0.0088501
+     ],
+     [
+      -0.0152888,
+      0.0092901
+     ],
+     [
+      -0.0147568,
+      0.0097281
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E12",
+    "from": "R9",
+    "to": "R10",
+    "speed_limit_kmh": 25,
+    "grade_pct": 8,
+    "one_way": false,
+    "length_m": 454
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -0.0147568,
+      0.0097281
+     ],
+     [
+      -0.0142028,
+      0.0101661
+     ],
+     [
+      -0.0136228,
+      0.0106001
+     ],
+     [
+      -0.0130108,
+      0.0110241
+     ],
+     [
+      -0.0124748,
+      0.0113581
+     ],
+     [
+      -0.0119168,
+      0.0116661
+     ],
+     [
+      -0.0113408,
+      0.0119361
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E13",
+    "from": "R10",
+    "to": "R11",
+    "speed_limit_kmh": 25,
+    "grade_pct": 8,
+    "one_way": false,
+    "length_m": 470
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -0.0113408,
+      0.0119361
+     ],
+     [
+      -0.0107488,
+      0.0121641
+     ],
+     [
+      -0.0100288,
+      0.0123781
+     ],
+     [
+      -0.0093108,
+      0.0125261
+     ],
+     [
+      -0.0085988,
+      0.0126201
+     ],
+     [
+      -0.0079008,
+      0.0126801
+     ],
+     [
+      -0.0072108,
+      0.0127221
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E14",
+    "from": "R11",
+    "to": "R12",
+    "speed_limit_kmh": 25,
+    "grade_pct": 8,
+    "one_way": false,
+    "length_m": 456
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -0.0072108,
+      0.0127221
+     ],
+     [
+      -0.0065228,
+      0.0127661
+     ],
+     [
+      -0.0058288,
+      0.0128241
+     ],
+     [
+      -0.0051208,
+      0.0129001
+     ],
+     [
+      -0.0043908,
+      0.0129901
+     ],
+     [
+      -0.0037648,
+      0.0130681
+     ],
+     [
+      -0.0031308,
+      0.0131361
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E15",
+    "from": "R12",
+    "to": "R13",
+    "speed_limit_kmh": 25,
+    "grade_pct": 8,
+    "one_way": false,
+    "length_m": 451
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -0.0031308,
+      0.0131361
+     ],
+     [
+      -0.0024968,
+      0.0131801
+     ],
+     [
+      -0.0017548,
+      0.0131761
+     ],
+     [
+      -0.0010608,
+      0.0130901
+     ],
+     [
+      -0.0004448,
+      0.0129041
+     ],
+     [
+      0.0001512,
+      0.0125601
+     ],
+     [
+      0.0006072,
+      0.0121021
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E16",
+    "from": "R13",
+    "to": "R14",
+    "speed_limit_kmh": 25,
+    "grade_pct": 8,
+    "one_way": false,
+    "length_m": 446
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      0.0006072,
+      0.0121021
+     ],
+     [
+      0.0009452,
+      0.0115681
+     ],
+     [
+      0.0012432,
+      0.0109281
+     ],
+     [
+      0.0015172,
+      0.0103081
+     ],
+     [
+      0.0018312,
+      0.0097381
+     ],
+     [
+      0.0022272,
+      0.0092221
+     ],
+     [
+      0.0027252,
+      0.0087441
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E17",
+    "from": "R14",
+    "to": "J-RIM",
+    "speed_limit_kmh": 25,
+    "grade_pct": 8,
+    "one_way": false,
+    "length_m": 431
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      0.0027252,
+      0.0087441
+     ],
+     [
+      0.0032312,
+      0.0083361
+     ],
+     [
+      0.0037832,
+      0.0079141
+     ],
+     [
+      0.0043392,
+      0.0074561
+     ],
+     [
+      0.0048592,
+      0.0069441
+     ],
+     [
+      0.0053032,
+      0.0063701
+     ],
+     [
+      0.0054892,
+      0.0060621
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E18",
+    "from": "J-RIM",
+    "to": "J-01",
+    "speed_limit_kmh": 45,
+    "grade_pct": -2,
+    "one_way": false,
+    "length_m": 966
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      0.0054892,
+      0.0060621
+     ],
+     [
+      0.0061312,
+      0.0054921
+     ],
+     [
+      0.0067712,
+      0.0049221
+     ],
+     [
+      0.0076252,
+      0.0041641
+     ],
+     [
+      0.0084912,
+      0.0032461
+     ],
+     [
+      0.0093672,
+      0.0021701
+     ],
+     [
+      0.0102552,
+      0.0009361
+     ],
+     [
+      0.0111532,
+      -0.0004559
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E19",
+    "from": "J-01",
+    "to": "J-02",
+    "speed_limit_kmh": 45,
+    "grade_pct": -2,
+    "one_way": false,
+    "length_m": 933
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      0.0111532,
+      -0.0004559
+     ],
+     [
+      0.0120512,
+      -0.0018719
+     ],
+     [
+      0.0129512,
+      -0.0033079
+     ],
+     [
+      0.0138492,
+      -0.0047679
+     ],
+     [
+      0.0147472,
+      -0.0062499
+     ],
+     [
+      0.0155332,
+      -0.0076099
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E20",
+    "from": "J-02",
+    "to": "J-ROM",
+    "speed_limit_kmh": 45,
+    "grade_pct": -2,
+    "one_way": false,
+    "length_m": 875
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      0.0155332,
+      -0.0076099
+     ],
+     [
+      0.0162072,
+      -0.0088439
+     ],
+     [
+      0.0167672,
+      -0.0099559
+     ],
+     [
+      0.0172172,
+      -0.0109439
+     ],
+     [
+      0.0176672,
+      -0.0117979
+     ],
+     [
+      0.0181152,
+      -0.0125159
+     ],
+     [
+      0.0185652,
+      -0.0130999
+     ],
+     [
+      0.0190132,
+      -0.0135499
+     ],
+     [
+      0.0195752,
+      -0.0141099
+     ],
+     [
+      0.0196872,
+      -0.0142219
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E21",
+    "from": "J-RIM",
+    "to": "J-03",
+    "speed_limit_kmh": 40,
+    "grade_pct": 2,
+    "one_way": false,
+    "length_m": 801
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      0.0054892,
+      0.0060621
+     ],
+     [
+      0.0059612,
+      0.0066381
+     ],
+     [
+      0.0064352,
+      0.0072141
+     ],
+     [
+      0.0070652,
+      0.0079821
+     ],
+     [
+      0.0078172,
+      0.0087261
+     ],
+     [
+      0.0086952,
+      0.0094461
+     ],
+     [
+      0.0096932,
+      0.0101441
+     ],
+     [
+      0.0108172,
+      0.0108181
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E22",
+    "from": "J-03",
+    "to": "DMP-01",
+    "speed_limit_kmh": 40,
+    "grade_pct": 2,
+    "one_way": false,
+    "length_m": 897
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      0.0108172,
+      0.0108181
+     ],
+     [
+      0.0120072,
+      0.0114801
+     ],
+     [
+      0.0132652,
+      0.0121321
+     ],
+     [
+      0.0145892,
+      0.0127721
+     ],
+     [
+      0.0159812,
+      0.0134001
+     ],
+     [
+      0.0170272,
+      0.0138721
+     ],
+     [
+      0.0177232,
+      0.0141861
+     ],
+     [
+      0.0180712,
+      0.0143441
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E23",
+    "from": "J-ROM",
+    "to": "CRUSHER-01",
+    "speed_limit_kmh": 20,
+    "grade_pct": 0,
+    "one_way": false,
+    "gate_id": "GATE-01",
+    "length_m": 599
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      0.0196872,
+      -0.0142219
+     ],
+     [
+      0.0206992,
+      -0.0142219
+     ],
+     [
+      0.0217092,
+      -0.0142219
+     ],
+     [
+      0.0230572,
+      -0.0142219
+     ],
+     [
+      0.0240672,
+      -0.0142219
+     ],
+     [
+      0.0247412,
+      -0.0142219
+     ],
+     [
+      0.0250772,
+      -0.0142219
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E24",
+    "from": "CRUSHER-01",
+    "to": "J-NE",
+    "speed_limit_kmh": 25,
+    "grade_pct": 0,
+    "one_way": false,
+    "length_m": 599
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      0.0250772,
+      -0.0142219
+     ],
+     [
+      0.0260872,
+      -0.0142219
+     ],
+     [
+      0.0270992,
+      -0.0142219
+     ],
+     [
+      0.0284452,
+      -0.0142219
+     ],
+     [
+      0.0294572,
+      -0.0142219
+     ],
+     [
+      0.0301312,
+      -0.0142219
+     ],
+     [
+      0.0304672,
+      -0.0142219
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E25",
+    "from": "J-ROM",
+    "to": "J-SW",
+    "speed_limit_kmh": 25,
+    "grade_pct": 0,
+    "one_way": false,
+    "length_m": 799
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      0.0196872,
+      -0.0142219
+     ],
+     [
+      0.0196872,
+      -0.0155699
+     ],
+     [
+      0.0196872,
+      -0.0169179
+     ],
+     [
+      0.0196872,
+      -0.0187139
+     ],
+     [
+      0.0196872,
+      -0.0200619
+     ],
+     [
+      0.0196872,
+      -0.0209599
+     ],
+     [
+      0.0196872,
+      -0.0214099
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E26",
+    "from": "J-SW",
+    "to": "J-SE",
+    "speed_limit_kmh": 25,
+    "grade_pct": 0,
+    "one_way": false,
+    "length_m": 1199
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      0.0196872,
+      -0.0214099
+     ],
+     [
+      0.0203612,
+      -0.0214099
+     ],
+     [
+      0.0217092,
+      -0.0214099
+     ],
+     [
+      0.0237292,
+      -0.0214099
+     ],
+     [
+      0.0264252,
+      -0.0214099
+     ],
+     [
+      0.0284452,
+      -0.0214099
+     ],
+     [
+      0.0297932,
+      -0.0214099
+     ],
+     [
+      0.0304672,
+      -0.0214099
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E27",
+    "from": "J-SE",
+    "to": "J-NE",
+    "speed_limit_kmh": 25,
+    "grade_pct": 0,
+    "one_way": false,
+    "length_m": 799
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      0.0304672,
+      -0.0214099
+     ],
+     [
+      0.0304672,
+      -0.0200619
+     ],
+     [
+      0.0304672,
+      -0.0187139
+     ],
+     [
+      0.0304672,
+      -0.0169179
+     ],
+     [
+      0.0304672,
+      -0.0155699
+     ],
+     [
+      0.0304672,
+      -0.0146719
+     ],
+     [
+      0.0304672,
+      -0.0142219
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E28",
+    "from": "J-SW",
+    "to": "WS-01",
+    "speed_limit_kmh": 20,
+    "grade_pct": 0,
+    "one_way": false,
+    "gate_id": "GATE-02",
+    "length_m": 955
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      0.0196872,
+      -0.0214099
+     ],
+     [
+      0.0200252,
+      -0.0219479
+     ],
+     [
+      0.0203612,
+      -0.0224879
+     ],
+     [
+      0.0208112,
+      -0.0232059
+     ],
+     [
+      0.0214512,
+      -0.0238799
+     ],
+     [
+      0.0222812,
+      -0.0245079
+     ],
+     [
+      0.0233032,
+      -0.0250919
+     ],
+     [
+      0.0245152,
+      -0.0256319
+     ],
+     [
+      0.0254252,
+      -0.0260359
+     ],
+     [
+      0.0260312,
+      -0.0263059
+     ],
+     [
+      0.0263352,
+      -0.0264399
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "E29",
+    "from": "J-NE",
+    "to": "GP-01",
+    "speed_limit_kmh": 30,
+    "grade_pct": 0,
+    "one_way": false,
+    "length_m": 1711
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      0.0304672,
+      -0.0142219
+     ],
+     [
+      0.0316472,
+      -0.0142899
+     ],
+     [
+      0.0328252,
+      -0.0143579
+     ],
+     [
+      0.0343972,
+      -0.0144479
+     ],
+     [
+      0.0361372,
+      -0.0146039
+     ],
+     [
+      0.0380472,
+      -0.0148299
+     ],
+     [
+      0.0401232,
+      -0.0151219
+     ],
+     [
+      0.0423692,
+      -0.0154799
+     ],
+     [
+      0.0440552,
+      -0.0157499
+     ],
+     [
+      0.0451772,
+      -0.0159299
+     ],
+     [
+      0.0457392,
+      -0.0160199
+     ]
+    ]
+   }
+  }
+ ]
+}

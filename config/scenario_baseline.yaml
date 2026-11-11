@@ -1,0 +1,11 @@
+# Baseline: no faults. speed 0 runs as fast as possible; use e.g. speed: 10 for paced output.
+seed: 42
+duration_s: 3600
+speed: 0
+trucks: 4
+site: fictional_site.geojson
+tower_range_m: 800  # tower coverage radius: leaves the pit floor and plant each covered by one tower only
+output: out/events.jsonl
+# No exclusion zones: the roads are editable, so a fixed zone could end up across one and halt trucks for good.
+# To try one, add: exclusion_zones: [{id: BLAST-N, polygon: [[lat, lon], ...], active_until: 600}]
+faults: []
