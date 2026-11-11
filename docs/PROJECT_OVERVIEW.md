@@ -257,7 +257,7 @@ The project is being extended phase by phase into an OT security practice enviro
 | Phase | Topic | Status |
 |---|---|---|
 | 0 | Baseline: git, tests, golden-output and determinism guards, folders | Done (tag `v0.1-baseline`) |
-| 1 | Detections on the event log, scored against ground truth | Not started |
+| 1 | Detections on the event log, scored against ground truth | Done |
 | 2 | Reference architecture, threat model, risk register | Not started |
 | 3 | Modbus TCP and captures for Wireshark | Not started |
 | 4 | Attack scenarios, incident reports | Not started |
@@ -266,3 +266,15 @@ The project is being extended phase by phase into an OT security practice enviro
 Phase 0 added `tests/test_golden.py` (a sha256 of the baseline run, and identical bytes across pacing speeds),
 the `detections/`, `attacks/`, `lab/` and `docs/security/` folders, and `CLAUDE.md` with the standing rules.
 Tests: 25 passing. Remember: until Phase 3, the simulation still produces no Modbus traffic.
+
+### Phase 1: detections (done)
+
+- `detections/` holds the engine and rules R01 to R07 (see `detections/README.md`); `python -m haulsim detect <telemetry.jsonl>`
+  runs them.
+- `python tools/make_datasets.py --evaluate` builds labelled datasets on the frozen fixture site (baseline, tower
+  failure, packet loss, stuck-open gate, heartbeat drop, crusher full), splits each into telemetry and labels, learns
+  thresholds from separate baseline seeds, and writes `docs/security/detection_results.md`.
+- Result: every injected fault type is detected, and both baseline datasets raise zero alerts.
+- Finding: a stuck-closed gate is never commanded open (trucks stop first), so only the gate's own fault report reveals
+  it. R05 therefore has a self-report check, tagged `basis: self_report`, besides its behavioural checks.
+- Tests: 38 passing.

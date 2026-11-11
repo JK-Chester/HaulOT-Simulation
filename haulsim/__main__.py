@@ -1,4 +1,4 @@
-"""CLI: python -m haulsim run <scenario.yaml> | validate-graph <site.geojson>."""
+"""CLI: python -m haulsim run <scenario.yaml> | validate-graph <site.geojson> | detect <telemetry.jsonl>."""
 
 from __future__ import annotations
 
@@ -33,7 +33,26 @@ def main(argv: list[str] | None = None) -> int:
     ns.add_argument("--force", action="store_true", help="overwrite an existing file")
     v = sub.add_parser("validate-graph", help="check a road graph GeoJSON file")
     v.add_argument("geojson")
+    d = sub.add_parser("detect", help="run the detection rules over a telemetry file and print alerts as JSON Lines")
+    d.add_argument("telemetry", help="telemetry JSONL (not the full event log: ground-truth events are refused)")
+    d.add_argument("--rules", help="comma-separated rule ids, e.g. R01,R02 (default: all)")
+    d.add_argument("--profile", help="baseline profile JSON (default: detections/baseline_profile.json)")
     a = ap.parse_args(argv)
+
+    if a.cmd == "detect":
+        import json
+
+        from detections.engine import load_profile, run_file
+        try:
+            alerts = run_file(a.telemetry, load_profile(a.profile),
+                              a.rules.split(",") if a.rules else None)
+        except (ValueError, OSError) as e:
+            print(f"error: {e}", file=sys.stderr)
+            return 1
+        for al in alerts:
+            print(json.dumps(al, separators=(",", ":")))
+        print(f"{len(alerts)} alert(s)", file=sys.stderr)
+        return 0
 
     if a.cmd == "validate-graph":
         try:

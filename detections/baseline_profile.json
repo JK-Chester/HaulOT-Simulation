@@ -1,0 +1,22 @@
+{
+ "train_seeds": [
+  1001,
+  1002,
+  1003
+ ],
+ "towers": {
+  "TWR-01": {
+   "latency_max": 120.0,
+   "loss_max": 2.0
+  },
+  "TWR-02": {
+   "latency_max": 120.0,
+   "loss_max": 2.0
+  },
+  "TWR-03": {
+   "latency_max": 120.0,
+   "loss_max": 2.0
+  }
+ },
+ "gate_open_empty_max_snapshots": 1
+}
