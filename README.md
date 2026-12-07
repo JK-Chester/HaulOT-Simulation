@@ -5,6 +5,35 @@ environment**: a working mine to defend, with a reference architecture, labelled
 layer you can capture in Wireshark, and attack scenarios with incident reports — all against the simulator's own
 invented devices.
 
+## Screenshots
+
+<table>
+<tr>
+<td width="50%">
+
+**3D viewer — the pit, live**
+![3D viewer: pit overview with the live fleet/device dashboard](docs/images/3d_viewer_pit_overview.jpg)
+</td>
+<td width="50%">
+
+**Following a truck**
+![3D viewer: following HT-01 on the haul road, with its speed and status card](docs/images/3d_viewer_truck_follow.jpg)
+</td>
+</tr>
+<tr>
+<td width="50%">
+
+**Processing plant**
+![3D viewer: the processing plant, tanks and stacks](docs/images/3d_viewer_processing_plant.jpg)
+</td>
+<td width="50%">
+
+**2D viewer — site map and live triggers**
+![2D viewer: site map, device table and the Trigger event fault panel](docs/images/2d_viewer_site_map.jpg)
+</td>
+</tr>
+</table>
+
 ## What this is, and is not
 
 - **Is:** a deterministic, seeded simulation of haul trucks, comms towers, boom gates and a crusher, with fault
