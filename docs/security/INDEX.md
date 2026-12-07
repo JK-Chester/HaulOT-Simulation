@@ -7,7 +7,7 @@ Every security artefact in this repository, one line each. Generated files say s
 | [architecture.md](architecture.md) | Reference architecture: six zones, nine conduits, trust boundaries, Mermaid diagram |
 | [asset_inventory.md](asset_inventory.md) | Every simulated and documentary asset: zone, interfaces, consequences, threat IDs |
 | [threat_model.md](threat_model.md) | 23 threats (`TM-01` to `TM-23`), safeguards, candidate controls, verified ATT&CK for ICS mapping |
-| [realism_notes.md](realism_notes.md) | What is and is not realistic about the lab — read before quoting any result |
+| [realism_notes.md](realism_notes.md) | What is and is not realistic about the lab (read before quoting any result) |
 | [risk_register.md](risk_register.md) | 14 rated risks with a control and an owner role |
 | [phase3_design_note.md](phase3_design_note.md) | Design of the Modbus layer: deterministic hand-off, register mapping |
 | [wireshark_walkthrough.md](wireshark_walkthrough.md) | Reading the lab's Modbus/TCP traffic in Wireshark; display filters |

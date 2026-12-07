@@ -31,7 +31,7 @@ Each rule's docstring states what it detects, the logic, known false positives a
   a deterministic Modbus write journal (`attacks/journal.py`, no network) replayed through the simulator, so the same
   device effects and `modbus_write` events a live attack would cause show up with no socket ever opened.
   `false_dump_permit` and `telemetry_spoof` are plain simulator-side attacks. `false_dump_permit` has **no telemetry-side
-  detection yet** — a known, stated gap, see `docs/security/detection_results.md`.
+  detection yet**, a known, stated gap; see `docs/security/detection_results.md`.
 - **Results:** `docs/security/detection_results.md` (generated, do not edit by hand).
 
 ## Network detections

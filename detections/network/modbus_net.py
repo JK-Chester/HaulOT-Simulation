@@ -20,7 +20,7 @@ N04 request rate far above the baseline (A6 polling flood)
     Detects: a client issuing requests in a 2-second window well above anything seen in the baseline (3x the busiest
       baseline window, floor of 6). This is the only thing a polling flood leaves behind: the bridge answers reads
       from a cached copy of each device's state, so a flood never reaches the simulation itself, never changes a
-      device, and raises no telemetry-side alert — the request volume on the wire is the only evidence.
+      device, and raises no telemetry-side alert. The request volume on the wire is the only evidence.
     False positives: a legitimate tool doing a fast bulk read; a baseline capture too short to show the HMI's own
       burst behaviour (capture a few full poll cycles).
 

@@ -2,7 +2,7 @@
 
 A fictional autonomous haulage simulation ("Salt Lake Pit") built as a hands-on **OT/ICS security practice
 environment**: a working mine to defend, with a reference architecture, labelled detection datasets, a Modbus TCP
-layer you can capture in Wireshark, and attack scenarios with incident reports — all against the simulator's own
+layer you can capture in Wireshark, and attack scenarios with incident reports, all against the simulator's own
 invented devices.
 
 ## Screenshots
@@ -11,7 +11,7 @@ invented devices.
 <tr>
 <td width="50%">
 
-**3D viewer — the pit, live**
+**3D viewer: the pit, live**
 ![3D viewer: pit overview with the live fleet/device dashboard](docs/images/3d_viewer_pit_overview.jpg)
 </td>
 <td width="50%">
@@ -28,7 +28,7 @@ invented devices.
 </td>
 <td width="50%">
 
-**2D viewer — site map and live triggers**
+**2D viewer: site map and live triggers**
 ![2D viewer: site map, device table and the Trigger event fault panel](docs/images/2d_viewer_site_map.jpg)
 </td>
 </tr>
@@ -41,7 +41,7 @@ invented devices.
   scenarios each with a write-up. 97 tests, zero false positives on the baseline datasets.
 - **Is not:** a model of any real mine, operator or vendor system. The site, devices, IDs and register map are
   invented. There is no vehicle dynamics, perception or positioning model. Real autonomous haulage fleets talk to
-  their fleet management system over vendor wireless protocols, not Modbus — this lab uses Modbus for fixed plant
+  their fleet management system over vendor wireless protocols, not Modbus. This lab uses Modbus for fixed plant
   only, by design, for its teaching value. See [docs/security/realism_notes.md](docs/security/realism_notes.md) for
   the full, honest list before you quote any result from it.
 - **Ground rules.** The geography is loosely inspired by an open-pit gold mine in the WA Goldfields, but nothing here
@@ -151,6 +151,6 @@ a phase-by-phase log of what was built and why.
 ## Limits
 
 Trucks follow the road graph at a speed set by edge limit, grade, load and small seeded noise; there is no vehicle
-dynamics. One attack (`false_dump_permit`) has no telemetry-side detection yet — a stated gap, not an oversight. No
+dynamics. One attack (`false_dump_permit`) has no telemetry-side detection yet (a stated gap, not an oversight). No
 live wire-mode attack client is included (dataset-mode replay covers the same device effects and evidence without
 one). Basemap tiles for the 2D viewer are not bundled; they load at runtime from a provider whose terms allow it.

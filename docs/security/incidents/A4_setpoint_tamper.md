@@ -7,7 +7,7 @@ crusher: the only writable register in the whole map).
 ## Summary
 
 A client that is not the lab HMI writes the crusher's high-level alarm threshold (unit 101, holding register 0,
-function 6, scaled x10) down from its normal 85% to 20%, then restores it to 85% after the attack window — the
+function 6, scaled x10) down from its normal 85% to 20%, then restores it to 85% after the attack window: the
 "tamper, then restore to hide it" pattern the plan asked this scenario to cover.
 
 ## Timeline (dataset `setpoint_tamper`)
@@ -22,7 +22,7 @@ function 6, scaled x10) down from its normal 85% to 20%, then restores it to 85%
 
 - **R08**: the write's client is outside the learned allowlist. Both the tamper and the restore are their own writes
   and their own alerts, 0 s time-to-detect.
-- **Nothing reads the restored value back and confirms it matches the original** — this register map has no way to
+- **Nothing reads the restored value back and confirms it matches the original.** This register map has no way to
   ask "what was the setpoint an hour ago", so a monitor that only sees the final state after the restore would see
   nothing wrong at all. R08 catching the write itself, at the time it happens, is the only reason this is caught.
 
@@ -30,7 +30,7 @@ function 6, scaled x10) down from its normal 85% to 20%, then restores it to 85%
 
 Safety, Equipment: a lowered threshold changes **when** the alarm fires, not whether the crusher is actually full,
 so the alarm becomes unreliable at exactly the moment it matters. Because the attacker restores the value afterwards,
-a review of current configuration after the fact would show nothing wrong — the live write is the only evidence.
+a review of current configuration after the fact would show nothing wrong. The live write is the only evidence.
 
 ## Control (risk register)
 

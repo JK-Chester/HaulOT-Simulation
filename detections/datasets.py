@@ -7,7 +7,7 @@ from baseline runs on seeds that are never used for scoring.
 Attack datasets (Phase 4) run the same way as fault datasets, through the scenario's `attacks:` list. Four of them
 (`gate_hold_open`, `crusher_stop`, `setpoint_tamper`, `command_replay`) additionally need their Modbus write to
 actually land on the device, so a deterministic write journal is generated from the attack list and replayed through
-`FieldbusBridge(replay=...)` — no network, see attacks/journal.py. `false_dump_permit` and `telemetry_spoof` are
+`FieldbusBridge(replay=...)`, no network, see attacks/journal.py. `false_dump_permit` and `telemetry_spoof` are
 ordinary simulator-side attacks (apply_fault/clear_fault), so they need no journal.
 """
 

@@ -13,7 +13,7 @@ negative result is itself the finding.
 
 The Modbus bridge (`haulsim/output/modbus.py`) answers every read from a register bank the tick loop refreshes once
 per tick (`publish()`); the network thread never reads a live device. A flood of reads is simply answered faster,
-up to whatever the server's own event loop can sustain — it never queues anything for the tick loop (only **writes**
+up to whatever the server's own event loop can sustain. It never queues anything for the tick loop (only **writes**
 do that, and the write queue is itself bounded at 10 000 entries, past which the server answers "server device
 busy" rather than apply more). So a read flood cannot change a device's state, emit a spurious event, or disturb
 determinism. This is a direct, designed consequence of keeping reads and writes isolated from the simulation for
@@ -31,17 +31,17 @@ burst is reported as a single N04 alert with a count, not one alert per request.
 ## Operational impact
 
 Production: if a real device's Modbus stack is weaker than a well-written stub (slower to respond, limited
-connection handling), a flood like this could degrade or stall it in reality — this simulator's bridge happens to be
+connection handling), a flood like this could degrade or stall it in reality. This simulator's bridge happens to be
 immune by its own design, which is a property of the lab, not a property to assume of a real plant controller.
 
 ## Control (risk register)
 
 RR-12 (polling flood degrades plant controllers) in `docs/security/risk_register.md`. Target control: rate limiting
-at the conduit and device-side request limits — which is exactly N04's purpose on the detection side, and the
+at the conduit and device-side request limits. That is exactly N04's purpose on the detection side, and the
 (untested) Suricata/Zeek side has no equivalent rate rule yet; see the `TODO: verify` notes in
 `detections/network/suricata/` and `detections/network/zeek/`.
 
 ## ATT&CK for ICS
 
-T0814 Denial of Service (verified against attack.mitre.org, see `threat_model.md`) — though note the finding above:
+T0814 Denial of Service (verified against attack.mitre.org, see `threat_model.md`). Note the finding above, though:
 in this lab, that denial of service does not reach the control it targets.

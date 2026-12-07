@@ -325,12 +325,12 @@ Tests: 25 passing. Remember: until Phase 3, the simulation still produces no Mod
   events a live attack would, with no socket ever opened and byte-identical output for a given seed.
 - `false_dump_permit` and `telemetry_spoof` (A2, A3) are plain simulator-side attacks (new `FaultType` members,
   applied the same way a fault is). `polling_flood` (A6) is network-only: it cannot reach the simulation at all,
-  because the Modbus bridge answers reads from a cached copy of device state — a finding in itself.
+  because the Modbus bridge answers reads from a cached copy of device state. That's a finding in itself.
 - `attack_injected`/`attack_cleared` join the ground-truth event types alongside `fault_injected`/`fault_cleared`.
-- Two new telemetry rules: **R08** (Modbus write from a client outside the learned allowlist — catches A1, A4, A5)
-  and **R09** (position frozen while reporting non-zero speed — catches A3 when the truck is moving when it starts).
-  One new network rule: **N04** (request rate far above the baseline — A6).
-- `false_dump_permit` has **no telemetry-side detection** — a stated gap, not an oversight.
+- Two new telemetry rules: **R08** (Modbus write from a client outside the learned allowlist, catches A1, A4, A5)
+  and **R09** (position frozen while reporting non-zero speed, catches A3 when the truck is moving when it starts).
+  One new network rule: **N04** (request rate far above the baseline, A6).
+- `false_dump_permit` has **no telemetry-side detection** (a stated gap, not an oversight).
 - Two fault-vs-attack pairs are scored and written up: `gate_stuck_open` vs `gate_hold_open`, `crusher_full` vs
   `crusher_stop`. `detection_results.md` now has a generated "Fault vs attack: look-alike pairs" section.
 - Five incident reports in `docs/security/incidents/`.
@@ -346,7 +346,7 @@ Tests: 25 passing. Remember: until Phase 3, the simulation still produces no Mod
 - `.github/workflows/ci.yml` runs `ruff check .` and `pytest -q` on push/PR, Python 3.11 and 3.12.
 - Publication scan: no personal paths, emails, or real org names found in tracked files; no `.pcap`/`.pcapng` files
   tracked; `out/` is gitignored. One pre-existing binary, `config/fictional_site.png` (5.6 MB, a procedurally
-  generated demo image, already documented and reproducible via `tools/make_fictional_site.py`) — not removed, but
+  generated demo image, already documented and reproducible via `tools/make_fictional_site.py`), not removed, but
   worth knowing about if repo size matters. Git commit authorship in history is the user's own identity, left as is.
 - Verified, not just written: a real fresh `git clone` of this commit, followed by the README's quick start exactly
   (`pip install -e ".[dev]"`, `pytest`, `python tools/make_datasets.py --evaluate`, `ruff check .`), passes with no

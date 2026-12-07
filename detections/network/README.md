@@ -5,7 +5,7 @@ Detections on captured Modbus/TCP traffic (Phase 3b).
 | Piece | What it is | Tested here? |
 |---|---|---|
 | `pcap.py` | Standard-library pcap and pcapng reader that yields Modbus/TCP requests (Ethernet, BSD loopback, raw IP, Linux cooked; IPv4) | Yes, on synthetic captures |
-| `modbus_net.py` | Allowlist learned from a baseline capture; rules N01 (write from unknown client), N02 (function code never used), N03 (request pattern not in the baseline), N04 (request rate far above the baseline — the A6 polling flood) | Yes |
+| `modbus_net.py` | Allowlist learned from a baseline capture; rules N01 (write from unknown client), N02 (function code never used), N03 (request pattern not in the baseline), N04 (request rate far above the baseline, the A6 polling flood) | Yes |
 | `suricata/` | Suricata rules and a `suricata.yaml` snippet | **No** (Suricata not installed): every rule is `TODO: verify` |
 | `zeek/` | Zeek script: notice for a Modbus write from a non-HMI host | **No** (Zeek not installed): `TODO: verify` |
 

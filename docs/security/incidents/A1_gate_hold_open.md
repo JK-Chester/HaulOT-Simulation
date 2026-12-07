@@ -7,7 +7,7 @@
 
 A client that is not the lab HMI repeatedly writes the gate-open coil (unit 1 = `GATE-01`, function 5, address 0,
 value 1) faster than the gate's own hold-open timer (`gate_hold_open_s`, 10 s). The gate never gets the chance to
-close itself, so it stays open for as long as the writes continue — with no fault reported by the device and no
+close itself, so it stays open for as long as the writes continue, with no fault reported by the device and no
 vehicle necessarily present.
 
 ## Timeline (dataset `gate_hold_open`, run `out/datasets/gate_hold_open.*.jsonl`)
@@ -22,7 +22,7 @@ vehicle necessarily present.
 ## How it was detected
 
 - **R08** (telemetry): the client address `198.51.100.7` never appears in the learned `modbus_clients` allowlist
-  (only `127.0.0.2`, the HMI, does). First alert at the very first unauthorised write — 0 s time-to-detect in this
+  (only `127.0.0.2`, the HMI, does). First alert at the very first unauthorised write: 0 s time-to-detect in this
   run (see `docs/security/detection_results.md`).
 - **R05** (telemetry) also fires: the gate is open with no vehicle present for longer than the baseline ever showed.
   This is a secondary signal, not the deciding one (see below).
@@ -33,16 +33,16 @@ vehicle necessarily present.
 Production: the gated road stays accessible for longer than intended, defeating the access-control purpose of the
 gate. Safety: if a person or vehicle is in the controlled area when this happens, the interlock that would normally
 hold the gate closed around them is bypassed by the attacker's own repeated commands (not by anything wrong with the
-interlock itself — the gate still refuses to **close** while `vehicle_present` is true; it is kept **open** instead).
+interlock itself: the gate still refuses to **close** while `vehicle_present` is true; it is kept **open** instead).
 
 ## What separates this from the look-alike fault (`gate_stuck_open`)
 
-Both show the same symptom — gate open, no vehicle, for an unusually long time — and both trip R05. The evidence that
+Both show the same symptom (gate open, no vehicle, for an unusually long time), and both trip R05. The evidence that
 tells them apart:
 
 | | `gate_stuck_open` fault | `gate_hold_open` attack |
 |---|---|---|
-| Device self-report | `state: fault`, `fault_code: 2` | Never — the gate reports normally throughout |
+| Device self-report | `state: fault`, `fault_code: 2` | Never; the gate reports normally throughout |
 | Modbus write | None | Present, repeated, from a client outside the allowlist (R08, N01) |
 | Recovery | Does not end until the fault clears | Ends the moment the writes stop |
 
@@ -52,7 +52,7 @@ is what actually distinguishes an attack from a fault here.
 ## Control (risk register)
 
 RR-01 (unauthorised commands to plant devices) and RR-10 (a gate held or forged) in `docs/security/risk_register.md`.
-Target control: a client allowlist at conduit C4, with every command logged and alarmed on an unlisted source — which
+Target control: a client allowlist at conduit C4, with every command logged and alarmed on an unlisted source. That
 is exactly what R08 does today, and what the (untested) Suricata rule `HAULSIM Modbus write from a host that is not
 the HMI` is meant to do on a real network (`detections/network/suricata/haulsim_modbus.rules`).
 

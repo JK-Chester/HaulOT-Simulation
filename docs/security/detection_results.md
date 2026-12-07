@@ -100,15 +100,15 @@ None.
 
 Two cases where a fault and an attack produce the same symptom in telemetry, scored in this same run, and what evidence tells them apart.
 
-**`gate_stuck_open` (fault) vs `gate_hold_open` (attack)** — both show: the gate is open with no vehicle present.
+**`gate_stuck_open` (fault) vs `gate_hold_open` (attack)**, both showing: the gate is open with no vehicle present.
 
 - `gate_stuck_open`: rules fired ['R05']. No Modbus write exists at all; the device reports its own fault (R05's `self_report` basis, or the fault forcing a level straight to 100 for R06). R08 (unknown Modbus client) did not fire.
-- `gate_hold_open`: rules fired ['R05', 'R08']. The device never reports a fault; what shows up instead is a `modbus_write` from a client outside the baseline, which R08 caught — that write, and its source address, is the evidence that separates the attack from the fault.
+- `gate_hold_open`: rules fired ['R05', 'R08']. The device never reports a fault; what shows up instead is a `modbus_write` from a client outside the baseline, which R08 caught. That write, and its source address, is the evidence that separates the attack from the fault.
 
-**`crusher_full` (fault) vs `crusher_stop` (attack)** — both show: the crusher stops accepting dumps, so trucks queue.
+**`crusher_full` (fault) vs `crusher_stop` (attack)**, both showing: the crusher stops accepting dumps, so trucks queue.
 
 - `crusher_full`: rules fired ['R06']. No Modbus write exists at all; the device reports its own fault (R05's `self_report` basis, or the fault forcing a level straight to 100 for R06). R08 (unknown Modbus client) did not fire.
-- `crusher_stop`: rules fired ['R08']. The device never reports a fault; what shows up instead is a `modbus_write` from a client outside the baseline, which R08 caught — that write, and its source address, is the evidence that separates the attack from the fault.
+- `crusher_stop`: rules fired ['R08']. The device never reports a fault; what shows up instead is a `modbus_write` from a client outside the baseline, which R08 caught. That write, and its source address, is the evidence that separates the attack from the fault.
 
 ## Limits
 

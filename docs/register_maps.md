@@ -51,4 +51,4 @@ Read-only (`handle_command` always returns false): any write is refused with exc
 | `dump_permitted` | discrete input | 1 | 0 when full or `crusher_full` fault active |
 | `status` | input reg | 0 | 0 idle, 1 running, 2 full |
 | `level_pct` | input reg | 1 | x10 |
-| `high_level_setpoint_pct` | holding reg **(R/W)** | 0 | x10; the only writable register in the whole map (`set_high_level`, bounded 5 to 100). Not in `snapshot()`, so writing it does not change the baseline JSONL output — see `docs/security/incidents/A4_setpoint_tamper.md` |
+| `high_level_setpoint_pct` | holding reg **(R/W)** | 0 | x10; the only writable register in the whole map (`set_high_level`, bounded 5 to 100). Not in `snapshot()`, so writing it does not change the baseline JSONL output; see `docs/security/incidents/A4_setpoint_tamper.md` |

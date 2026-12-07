@@ -6,7 +6,7 @@ Each function returns (tick, record) pairs in the exact shape `haulsim/output/mo
 attack over `attacks/common.py`'s guard would cause (gate actually opens, crusher actually stops, and so on), with
 no socket ever opened and byte-identical output for a given seed. See docs/security/phase4_design_note.md section 4.
 
-The `client` on every record is a label, not an address this module connects to or from — nothing here sends or
+The `client` on every record is a label, not an address this module connects to or from. Nothing here sends or
 receives a single packet. Attack records use an address from RFC 5737 TEST-NET-2 (198.51.100.0/24), reserved for
 documentation and never routable, so it can never collide with the real HMI's `127.0.0.2` or with any real host.
 """

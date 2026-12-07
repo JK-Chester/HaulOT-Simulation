@@ -6,8 +6,8 @@ from .base import Rule
 class ModbusWriteFromUnknownClient(Rule):
     """R08 Modbus write from an unknown client.
 
-    Detects: a `modbus_write` event whose client address was never seen in the baseline Modbus traffic — anyone
-      writing to a plant device who is not the lab HMI. This is the one check that catches an unauthorised gate or
+    Detects: a `modbus_write` event whose client address was never seen in the baseline Modbus traffic, meaning
+      someone wrote to a plant device who is not the lab HMI. This is the one check that catches an unauthorised gate or
       crusher command (A1), a tampered setpoint (A4) and a replayed command sequence (A5) alike: all three use the
       same door, an ordinary Modbus write, so the client address is what tells them apart from the HMI, not the
       command itself.

@@ -18,7 +18,7 @@ from .rules import ALL
 from .schema import epoch
 
 GRACE_S = 60.0
-# (fault dataset, attack dataset, the symptom they share) — see docs/security/phase4_design_note.md section 5.
+# (fault dataset, attack dataset, the symptom they share). See docs/security/phase4_design_note.md section 5.
 PAIRS = [("gate_stuck_open", "gate_hold_open", "the gate is open with no vehicle present"),
         ("crusher_full", "crusher_stop", "the crusher stops accepting dumps, so trucks queue")]
 
@@ -79,13 +79,13 @@ def _pairs_section(res: dict) -> list[str]:
         a_rules = sorted({a["rule_id"] for a in res[attack_name]["alerts"] if a["in"]})
         f_r08 = any(a["rule_id"] == "R08" for a in res[fault_name]["alerts"])
         a_r08 = any(a["rule_id"] == "R08" for a in res[attack_name]["alerts"])
-        L += [f"**`{fault_name}` (fault) vs `{attack_name}` (attack)** — both show: {symptom}.", "",
+        L += [f"**`{fault_name}` (fault) vs `{attack_name}` (attack)**, both showing: {symptom}.", "",
               (f"- `{fault_name}`: rules fired {f_rules or 'none'}. No Modbus write exists at all; the device reports "
               f"its own fault (R05's `self_report` basis, or the fault forcing a level straight to 100 for R06). "
               f"R08 (unknown Modbus client) {'fired, which would be a surprise here' if f_r08 else 'did not fire'}."),
               (f"- `{attack_name}`: rules fired {a_rules or 'none'}. The device never reports a fault; what shows up "
               f"instead is a `modbus_write` from a client outside the baseline, which R08 "
-              f"{'caught' if a_r08 else 'did not catch'} — that write, and its source address, is the evidence that "
+              f"{'caught' if a_r08 else 'did not catch'}. That write, and its source address, is the evidence that "
               "separates the attack from the fault."), ""]
     return L
 

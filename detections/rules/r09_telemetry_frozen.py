@@ -7,7 +7,7 @@ class TelemetryPositionFrozen(Rule):
     """R09 telemetry inconsistency: reported moving but position frozen.
 
     Detects: a truck whose reported position stays bit-for-bit identical across several consecutive 1 Hz samples
-      while it keeps reporting a non-trivial speed — the signature of frozen or forged telemetry (a `telemetry_spoof`
+      while it keeps reporting a non-trivial speed. That's the signature of frozen or forged telemetry (a `telemetry_spoof`
       attack replays exactly what the truck last reported, including its speed, while its real position keeps
       changing). A truck that is genuinely stationary reports speed 0 to go with its fixed position, so this does
       not fire on an ordinary stop.

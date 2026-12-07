@@ -32,14 +32,14 @@ def main():
     state, pos, _ = read(c)
     print(f"GATE-01 before: state={state}  position={pos}%")
     if state != "closed":
-        print("(not currently closed — this is still fine, just a different starting point)")
+        print("(not currently closed, but that's fine, just a different starting point)")
 
     print("\nSending a raw Modbus write: function 5 (write single coil), unit 1 (GATE-01), "
           "address 0, value 1 ...")
     t0 = time.monotonic()
     w = c.write_coil(0, True, device_id=1)
     print("Write accepted by the server." if not w.isError() else "Write FAILED.")
-    print("(No HMI, no viewer, no script of the simulator's own — this is an independent client "
+    print("(No HMI, no viewer, no script of the simulator's own. This is an independent client "
           "talking raw Modbus/TCP to the lab's own fictional plant.)\n")
 
     print("Watching GATE-01's real state over the raw protocol:")

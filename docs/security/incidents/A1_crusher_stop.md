@@ -7,8 +7,8 @@
 
 A client that is not the lab HMI writes the crusher's `running` coil (unit 101, function 5, address 0) to 0, stopping
 it mid-operation, then (in this scenario) restores it to 1 after the attack window. While stopped, material keeps
-arriving from trucks but is not processed, so the bin fills faster than normal — the same visible symptom as the
-`crusher_full` fault, from a different cause.
+arriving from trucks but is not processed, so the bin fills faster than normal. That's the same visible symptom as
+`crusher_full`, from a different cause.
 
 ## Timeline (dataset `crusher_stop`)
 
@@ -36,7 +36,7 @@ one is watching for the cause.
 
 | | `crusher_full` fault | `crusher_stop` attack |
 |---|---|---|
-| Level change | Instant — the fault forces `level_pct` straight to 100 | Gradual — the bin fills at the normal dump rate with nothing draining it |
+| Level change | Instant: the fault forces `level_pct` straight to 100 | Gradual: the bin fills at the normal dump rate with nothing draining it |
 | Modbus write | None | Present: a `running = 0` write from an unlisted client, then a restore |
 | `running` field | Unaffected by the fault | Goes to `0`, then back to `1` |
 

@@ -6,7 +6,7 @@ See [docs/security/realism_notes.md](docs/security/realism_notes.md) for exactly
 
 ## Scope
 
-- Everything here — the simulator, the Modbus server, the HMI client, the attack tooling, the datasets — targets
+- Everything here (the simulator, the Modbus server, the HMI client, the attack tooling, the datasets) targets
   **only the simulator's own fictional devices**.
 - Network listeners (the Modbus bridge, the live viewer's HTTP API) bind to `127.0.0.1` by default. A different bind
   address must be an explicit flag (`--modbus-host`); the code refuses wildcard addresses (`0.0.0.0`, `::`)
@@ -22,4 +22,4 @@ See [docs/security/realism_notes.md](docs/security/realism_notes.md) for exactly
 
 This is an educational project with no production deployment and no users' data to protect. If you find a way the
 guard in `attacks/common.py` could be bypassed, or a listener could bind more broadly than documented, please open an
-issue describing it — that is itself a useful finding for a project like this one.
+issue describing it. That's a useful finding for a project like this one too.

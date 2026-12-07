@@ -1,5 +1,5 @@
 """Attack tooling: the address guard (no network, must fail closed), and the dataset-mode journal generators
-(no network either — pure data, replayed through the existing Modbus replay mechanism)."""
+(no network either; pure data, replayed through the existing Modbus replay mechanism)."""
 import ipaddress
 import json
 
